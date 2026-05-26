@@ -1,0 +1,50 @@
+/* DIVIDER */
+
+.divider{
+display:flex;
+align-items:center;
+margin:20px 0;
+}
+
+.divider::before,
+.divider::after{
+content:'';
+flex:1;
+height:1px;
+background:rgba(255,255,255,0.3);
+}
+
+.divider span{
+margin:0 10px;
+color:#cbd5e1;
+font-size:14px;
+}
+
+/* GOOGLE BUTTON */
+
+.google-btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+background:white;
+color:#333;
+font-size:16px;
+font-weight:500;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:12px;
+transition:0.3s;
+}
+
+.google-btn img{
+width:22px;
+height:22px;
+}
+
+.google-btn:hover{
+transform:translateY(-2px);
+background:#f1f5f9;
+}

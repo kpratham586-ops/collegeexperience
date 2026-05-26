@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Find Colleges | CollegeExperience</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+.bg{
+position:fixed;
+inset:0;
+background:
+linear-gradient(to bottom,rgba(5,8,22,0.76),rgba(5,8,22,0.98)),
+radial-gradient(circle at top left,rgba(56,189,248,0.28),transparent 32%),
+radial-gradient(circle at bottom right,rgba(168,85,247,0.28),transparent 32%),
+url("college-search.jpg");
+background-size:cover;
+background-position:center;
+z-index:-2;
+}
+
+.glow{
+position:fixed;
+width:520px;
+height:520px;
+border-radius:50%;
+background:rgba(99,102,241,0.22);
+filter:blur(100px);
+top:-170px;
+right:-160px;
+z-index:-1;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+width:92%;
+max-width:1200px;
+padding:16px 28px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.16);
+backdrop-filter:blur(18px);
+border-radius:24px;
+z-index:100;
+box-shadow:0 20px 60px rgba(0,0,0,0.35);
+}
+
+.logo{
+font-size:25px;
+font-weight:900;
+letter-spacing:-1px;
+background:linear-gradient(135deg,#ffffff,#7dd3fc,#a78bfa);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+display:flex;
+align-items:center;
+gap:18px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:rgba(255,255,255,0.78);
+font-size:14px;
+font-weight:700;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+color:white;
+}
+
+.nav-btn{
+padding:11px 20px;
+border-radius:50px;
+background:linear-gradient(135deg,#38bdf8,#6366f1,#a855f7);
+color:white !important;
+box-shadow:0 12px 35px rgba(99,102,241,0.4);
+}
+
+/* HEADER */
+
+.header{
+padding:160px 20px 45px;
+text-align:center;
+max-width:950px;
+margin:auto;
+animation:fadeUp 1s ease;
+}
+
+.badge{
+display:inline-block;
+padding:10px 18px;
+border-radius:50px;
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.16);
+backdrop-filter:blur(12px);
+font-size:14px;
+font-weight:700;
+color:#bae6fd;
+margin-bottom:24px;
+}
+
+.header h1{
+font-size:68px;
+line-height:1.05;
+font-weight:900;
+letter-spacing:-3px;
+margin-bottom:20px;
+}
+
+.header h1 span{
+background:linear-gradient(135deg,#38bdf8,#a78bfa,#f0abfc);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.header p{
+font-size:19px;
+line-height:1.8;
+color:rgba(255,255,255,0.72);
+max-width:760px;
+margin:auto;
+}
+
+/* SEARCH */
+
+.search-area{
+max-width:850px;
+margin:25px auto 20px;
+padding:0 20px;
+position:relative;
+}
+
+.search-box{
+position:relative;
+}
+
+.search-box input{
+width:100%;
+padding:22px 26px 22px 58px;
+border-radius:26px;
+border:1px solid rgba(255,255,255,0.18);
+outline:none;
+font-size:17px;
+font-weight:600;
+color:white;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(18px);
+box-shadow:0 25px 80px rgba(0,0,0,0.35);
+transition:0.3s;
+}
+
+.search-box input::placeholder{
+color:rgba(255,255,255,0.45);
+}
+
+.search-box input:focus{
+border-color:#38bdf8;
+box-shadow:0 0 0 5px rgba(56,189,248,0.12),0 30px 90px rgba(0,0,0,0.45);
+}
+
+.search-icon{
+position:absolute;
+left:24px;
+top:50%;
+transform:translateY(-50%);
+font-size:22px;
+}
+
+/* COLLEGE LIST */
+
+.college-list{
+max-width:1200px;
+margin:55px auto 90px;
+padding:0 20px;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:24px;
+}
+
+/* CARD */
+
+.college-card{
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.12);
+border-radius:28px;
+overflow:hidden;
+backdrop-filter:blur(18px);
+transition:0.35s;
+box-shadow:0 20px 60px rgba(0,0,0,0.35);
+}
+
+.college-card:hover{
+transform:translateY(-10px);
+border-color:rgba(125,211,252,0.4);
+}
+
+.college-image{
+height:180px;
+background-size:cover;
+background-position:center;
+}
+
+.college-content{
+padding:22px;
+}
+
+.college-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:16px;
+}
+
+.college-type{
+padding:8px 14px;
+border-radius:50px;
+background:rgba(56,189,248,0.18);
+color:#bae6fd;
+font-size:12px;
+font-weight:800;
+}
+
+.college-rating{
+font-size:13px;
+font-weight:700;
+color:#fde68a;
+}
+
+.college-card h3{
+font-size:24px;
+font-weight:900;
+margin-bottom:12px;
+line-height:1.2;
+}
+
+.college-location{
+font-size:14px;
+color:rgba(255,255,255,0.65);
+margin-bottom:24px;
+}
+
+.college-buttons{
+display:flex;
+gap:12px;
+}
+
+.college-buttons a{
+flex:1;
+text-align:center;
+padding:12px;
+border-radius:14px;
+text-decoration:none;
+font-size:14px;
+font-weight:800;
+transition:0.3s;
+}
+
+.college-buttons a:first-child{
+background:linear-gradient(135deg,#38bdf8,#6366f1);
+color:white;
+}
+
+.college-buttons a:last-child{
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.12);
+color:white;
+}
+
+.college-buttons a:hover{
+transform:translateY(-3px);
+}
+
+/* NO COLLEGE */
+
+.no-college{
+grid-column:1/-1;
+text-align:center;
+padding:60px 20px;
+background:rgba(255,255,255,0.08);
+border-radius:30px;
+border:1px solid rgba(255,255,255,0.12);
+}
+
+.no-college h2{
+font-size:34px;
+margin-bottom:12px;
+}
+
+.no-college p{
+color:rgba(255,255,255,0.65);
+}
+
+/* FOOTER */
+
+.footer{
+background:#020617;
+border-top:1px solid rgba(255,255,255,0.08);
+padding:34px 20px;
+text-align:center;
+color:rgba(255,255,255,0.65);
+}
+
+.footer strong{
+color:white;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(35px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+.college-list{
+grid-template-columns:repeat(3,1fr);
+}
+}
+
+@media(max-width:850px){
+.college-list{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+@media(max-width:780px){
+
+.navbar{
+top:12px;
+padding:16px;
+flex-direction:column;
+gap:14px;
+border-radius:20px;
+}
+
+.nav-links{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.header{
+padding-top:175px;
+}
+
+.header h1{
+font-size:44px;
+letter-spacing:-1px;
+}
+
+.header p{
+font-size:17px;
+}
+
+.college-list{
+grid-template-columns:1fr;
+}
+
+.search-box input{
+padding:18px 20px 18px 52px;
+font-size:15px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="glow"></div>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<div class="logo">CollegeExperience</div>
+
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="review.html">Reviews</a>
+<a href="login.html">Login</a>
+<a href="signup.html" class="nav-btn">Signup</a>
+</div>
+
+</div>
+
+<!-- HEADER -->
+
+<section class="header">
+
+<div class="badge">Explore real student truth</div>
+
+<h1>
+Find Your <span>Dream College</span>
+with Real Experiences
+</h1>
+
+<p>
+Search colleges and explore honest student experiences about campus life,
+hostels, placements, academics, restrictions, opportunities, and reality.
+</p>
+
+</section>
+
+<!-- SEARCH -->
+
+<section class="search-area">
+
+<div class="search-box">
+<span class="search-icon">🔍</span>
+<input type="text" id="searchInput" placeholder="Search college name, city, state or type...">
+</div>
+
+</section>
+
+<!-- COLLEGE LIST -->
+
+<div class="college-list" id="collegeList"></div>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<p>© 2026 <strong>CollegeExperience.com</strong></p>
+<p>Helping students discover the real college experience.</p>
+
+</footer>
+
+<script src="college.js"></script>
+
+</body>
+</html>

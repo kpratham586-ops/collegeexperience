@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CollegeExperience | Real College Reviews</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+transition:0.4s ease;
+}
+
+.bg-glow{
+position:fixed;
+inset:0;
+z-index:-10;
+overflow:hidden;
+background:
+radial-gradient(circle at 20% 20%,rgba(56,189,248,0.20),transparent 30%),
+radial-gradient(circle at 80% 10%,rgba(168,85,247,0.20),transparent 32%),
+radial-gradient(circle at 50% 90%,rgba(99,102,241,0.18),transparent 30%),
+#050816;
+transition:0.4s ease;
+}
+
+.blob{
+position:absolute;
+width:360px;
+height:360px;
+border-radius:50%;
+filter:blur(90px);
+opacity:0.55;
+animation:floatBlob 13s infinite alternate ease-in-out;
+}
+
+.blob1{
+background:#38bdf8;
+top:8%;
+left:5%;
+}
+
+.blob2{
+background:#a855f7;
+top:15%;
+right:8%;
+animation-delay:2s;
+}
+
+.blob3{
+background:#6366f1;
+bottom:8%;
+left:35%;
+animation-delay:4s;
+}
+
+.cursor-light{
+position:fixed;
+width:420px;
+height:420px;
+border-radius:50%;
+background:radial-gradient(circle,rgba(125,211,252,0.12),transparent 65%);
+pointer-events:none;
+z-index:-1;
+transform:translate(-50%,-50%);
+}
+
+.loader{
+position:fixed;
+inset:0;
+background:#020617;
+z-index:9999;
+display:flex;
+align-items:center;
+justify-content:center;
+transition:0.7s ease;
+}
+
+.loader.hide{
+opacity:0;
+visibility:hidden;
+}
+
+.loader-ring{
+width:80px;
+height:80px;
+border-radius:50%;
+border:4px solid rgba(255,255,255,0.12);
+border-top-color:#38bdf8;
+animation:spin 1s linear infinite;
+}
+
+.navbar{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+width:92%;
+max-width:1220px;
+padding:16px 28px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(22px);
+border:1px solid rgba(255,255,255,0.18);
+border-radius:24px;
+z-index:1000;
+box-shadow:0 20px 70px rgba(0,0,0,0.45);
+transition:0.4s ease;
+}
+
+.logo{
+font-size:24px;
+font-weight:900;
+letter-spacing:-1px;
+background:linear-gradient(135deg,#ffffff,#7dd3fc,#a78bfa,#f0abfc);
+background-size:300% 300%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:gradientMove 5s ease infinite;
+}
+
+.nav-links{
+display:flex;
+align-items:center;
+gap:18px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:rgba(255,255,255,0.82);
+font-size:15px;
+font-weight:700;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+color:white;
+transform:translateY(-2px);
+}
+
+.theme-toggle{
+width:48px;
+height:48px;
+border-radius:50%;
+border:none;
+cursor:pointer;
+font-size:18px;
+font-weight:800;
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.18);
+color:white;
+backdrop-filter:blur(18px);
+transition:0.35s;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.theme-toggle:hover{
+transform:translateY(-4px) rotate(12deg);
+background:white;
+color:#050816;
+}
+
+.login-btn,
+.signup-btn,
+.logout-btn{
+padding:11px 22px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+font-size:14px;
+font-weight:800;
+transition:0.3s;
+}
+
+.login-btn{
+background:rgba(255,255,255,0.08);
+color:white;
+border:1px solid rgba(255,255,255,0.22);
+}
+
+.login-btn:hover{
+background:white;
+color:#050816;
+}
+
+.signup-btn{
+background:linear-gradient(135deg,#38bdf8,#6366f1,#a855f7);
+color:white;
+box-shadow:0 10px 35px rgba(99,102,241,0.50);
+}
+
+.signup-btn:hover{
+transform:translateY(-4px);
+box-shadow:0 18px 45px rgba(99,102,241,0.70);
+}
+
+.logout-btn{
+background:rgba(239,68,68,0.18);
+color:white;
+border:1px solid rgba(248,113,113,0.55);
+}
+
+.logout-btn:hover{
+background:#ef4444;
+}
+
+.user-name{
+font-size:14px;
+font-weight:800;
+color:#7dd3fc;
+padding:10px 14px;
+border-radius:50px;
+background:rgba(125,211,252,0.12);
+border:1px solid rgba(125,211,252,0.25);
+}
+
+.hero{
+min-height:100vh;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+overflow:hidden;
+padding:150px 20px 90px;
+}
+
+.hero video{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-4;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+inset:0;
+background:
+linear-gradient(to bottom,rgba(5,8,22,0.55),rgba(5,8,22,0.97)),
+radial-gradient(circle at top left,rgba(56,189,248,0.35),transparent 35%),
+radial-gradient(circle at top right,rgba(168,85,247,0.35),transparent 35%);
+z-index:-3;
+transition:0.4s ease;
+}
+
+.hero-content{
+max-width:980px;
+animation:fadeUp 1s ease forwards;
+}
+
+.badge{
+display:inline-flex;
+align-items:center;
+gap:10px;
+padding:11px 22px;
+border:1px solid rgba(255,255,255,0.22);
+background:rgba(255,255,255,0.09);
+backdrop-filter:blur(14px);
+border-radius:50px;
+font-size:14px;
+font-weight:800;
+color:#bae6fd;
+margin-bottom:26px;
+box-shadow:0 15px 40px rgba(0,0,0,0.25);
+}
+
+.badge span{
+width:9px;
+height:9px;
+border-radius:50%;
+background:#22c55e;
+box-shadow:0 0 18px #22c55e;
+}
+
+.hero h1{
+font-size:76px;
+line-height:1.04;
+font-weight:900;
+letter-spacing:-4px;
+margin-bottom:24px;
+}
+
+.hero h1 span{
+background:linear-gradient(135deg,#38bdf8,#a78bfa,#f0abfc,#38bdf8);
+background-size:300% 300%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:gradientMove 5s ease infinite;
+}
+
+.hero p{
+max-width:790px;
+margin:auto;
+font-size:20px;
+line-height:1.8;
+color:rgba(255,255,255,0.78);
+}
+
+.hero-buttons{
+margin-top:40px;
+display:flex;
+justify-content:center;
+gap:18px;
+flex-wrap:wrap;
+}
+
+.start-btn,
+.secondary-btn{
+padding:17px 36px;
+border-radius:50px;
+font-size:16px;
+font-weight:900;
+cursor:pointer;
+transition:0.35s;
+border:none;
+}
+
+.start-btn{
+background:linear-gradient(135deg,#38bdf8,#6366f1,#a855f7);
+color:white;
+box-shadow:0 18px 50px rgba(99,102,241,0.60);
+}
+
+.start-btn:hover{
+transform:translateY(-5px) scale(1.04);
+box-shadow:0 25px 70px rgba(99,102,241,0.80);
+}
+
+.secondary-btn{
+background:rgba(255,255,255,0.08);
+color:white;
+border:1px solid rgba(255,255,255,0.25);
+}
+
+.secondary-btn:hover{
+background:white;
+color:#050816;
+transform:translateY(-5px);
+}
+
+.floating-card{
+position:absolute;
+padding:18px 22px;
+background:rgba(255,255,255,0.10);
+border:1px solid rgba(255,255,255,0.18);
+backdrop-filter:blur(18px);
+border-radius:22px;
+box-shadow:0 20px 60px rgba(0,0,0,0.35);
+font-weight:800;
+color:#e0f2fe;
+animation:floatCard 6s infinite ease-in-out;
+}
+
+.float-one{
+left:8%;
+top:42%;
+}
+
+.float-two{
+right:8%;
+top:48%;
+animation-delay:1.5s;
+}
+
+.float-three{
+left:14%;
+bottom:12%;
+animation-delay:3s;
+}
+
+.stats{
+max-width:1080px;
+margin:-70px auto 0;
+position:relative;
+z-index:5;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px;
+padding:0 20px;
+}
+
+.stat-card{
+background:rgba(255,255,255,0.09);
+border:1px solid rgba(255,255,255,0.18);
+backdrop-filter:blur(20px);
+border-radius:28px;
+padding:32px;
+text-align:center;
+box-shadow:0 25px 70px rgba(0,0,0,0.35);
+transition:0.35s;
+}
+
+.stat-card:hover{
+transform:translateY(-10px);
+border-color:rgba(125,211,252,0.45);
+}
+
+.stat-card h3{
+font-size:40px;
+background:linear-gradient(135deg,#38bdf8,#a78bfa);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.stat-card p{
+margin-top:8px;
+color:rgba(255,255,255,0.68);
+font-weight:700;
+}
+
+.section{
+padding:115px 60px;
+position:relative;
+transition:0.4s ease;
+}
+
+.section-light{
+background:#ffffff;
+color:#0f172a;
+}
+
+.section-dark{
+background:#050816;
+}
+
+.section-title{
+text-align:center;
+max-width:850px;
+margin:auto;
+}
+
+.section-title h2{
+font-size:50px;
+font-weight:900;
+letter-spacing:-2px;
+margin-bottom:18px;
+}
+
+.section-title h2 span{
+background:linear-gradient(135deg,#38bdf8,#6366f1,#a855f7);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.section-title p{
+font-size:18px;
+line-height:1.8;
+color:#64748b;
+}
+
+.section-dark .section-title p{
+color:rgba(255,255,255,0.65);
+}
+
+.premium-grid{
+margin-top:65px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:28px;
+}
+
+.premium-card{
+background:#ffffff;
+border-radius:32px;
+overflow:hidden;
+box-shadow:0 25px 90px rgba(15,23,42,0.13);
+border:1px solid #e5e7eb;
+transition:0.4s;
+position:relative;
+}
+
+.premium-card:hover{
+transform:translateY(-14px) scale(1.015);
+box-shadow:0 40px 110px rgba(15,23,42,0.22);
+}
+
+.premium-card img{
+width:100%;
+height:270px;
+object-fit:cover;
+display:block;
+transition:0.5s;
+}
+
+.premium-card:hover img{
+transform:scale(1.08);
+}
+
+.premium-card-content{
+padding:28px;
+}
+
+.premium-card-content h3{
+font-size:23px;
+margin-bottom:10px;
+}
+
+.premium-card-content p{
+color:#64748b;
+line-height:1.75;
+font-size:15px;
+}
+
+.about-cards{
+margin-top:65px;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:24px;
+}
+
+.about-card{
+background:linear-gradient(180deg,rgba(255,255,255,0.11),rgba(255,255,255,0.04));
+border:1px solid rgba(255,255,255,0.15);
+backdrop-filter:blur(20px);
+padding:34px;
+border-radius:30px;
+transition:0.38s;
+box-shadow:0 25px 85px rgba(0,0,0,0.28);
+position:relative;
+overflow:hidden;
+}
+
+.about-card::before{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(135deg,rgba(56,189,248,0.12),rgba(168,85,247,0.12));
+opacity:0;
+transition:0.35s;
+}
+
+.about-card:hover::before{
+opacity:1;
+}
+
+.about-card:hover{
+transform:translateY(-12px);
+border-color:rgba(125,211,252,0.48);
+}
+
+.about-card h3,
+.about-card p{
+position:relative;
+z-index:2;
+}
+
+.about-card h3{
+font-size:21px;
+margin-bottom:14px;
+color:#bae6fd;
+}
+
+.about-card p{
+font-size:15px;
+line-height:1.75;
+color:rgba(255,255,255,0.68);
+}
+
+.process-grid{
+margin-top:65px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:26px;
+}
+
+.process-card{
+padding:36px;
+border-radius:30px;
+background:rgba(15,23,42,0.06);
+border:1px solid #e5e7eb;
+box-shadow:0 25px 70px rgba(15,23,42,0.10);
+transition:0.35s;
+}
+
+.process-card:hover{
+transform:translateY(-10px);
+}
+
+.process-number{
+width:55px;
+height:55px;
+border-radius:18px;
+background:linear-gradient(135deg,#38bdf8,#6366f1,#a855f7);
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:22px;
+font-weight:900;
+margin-bottom:20px;
+}
+
+.process-card h3{
+font-size:23px;
+margin-bottom:12px;
+}
+
+.process-card p{
+color:#64748b;
+line-height:1.75;
+}
+
+.cta{
+padding:110px 20px;
+background:
+radial-gradient(circle at top left,rgba(56,189,248,0.25),transparent 35%),
+radial-gradient(circle at bottom right,rgba(168,85,247,0.25),transparent 35%),
+#050816;
+text-align:center;
+transition:0.4s ease;
+}
+
+.cta-box{
+max-width:980px;
+margin:auto;
+padding:65px 32px;
+border-radius:40px;
+background:rgba(255,255,255,0.09);
+border:1px solid rgba(255,255,255,0.18);
+backdrop-filter:blur(22px);
+box-shadow:0 35px 110px rgba(0,0,0,0.42);
+transition:0.4s ease;
+}
+
+.cta h2{
+font-size:48px;
+font-weight:900;
+letter-spacing:-2px;
+margin-bottom:18px;
+}
+
+.cta h2 span{
+background:linear-gradient(135deg,#38bdf8,#a78bfa,#f0abfc);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.cta p{
+color:rgba(255,255,255,0.72);
+font-size:18px;
+line-height:1.8;
+margin-bottom:34px;
+}
+
+.footer{
+background:#020617;
+border-top:1px solid rgba(255,255,255,0.1);
+padding:36px 20px;
+text-align:center;
+color:rgba(255,255,255,0.65);
+transition:0.4s ease;
+}
+
+.footer strong{
+color:white;
+}
+
+.reveal{
+opacity:0;
+transform:translateY(70px);
+transition:0.9s ease;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+/* LIGHT MODE */
+
+body.light-mode{
+background:#f8fafc;
+color:#0f172a;
+}
+
+body.light-mode .bg-glow{
+background:
+radial-gradient(circle at 20% 20%,rgba(56,189,248,0.16),transparent 30%),
+radial-gradient(circle at 80% 10%,rgba(168,85,247,0.14),transparent 32%),
+radial-gradient(circle at 50% 90%,rgba(99,102,241,0.12),transparent 30%),
+#f8fafc;
+}
+
+body.light-mode .navbar{
+background:rgba(255,255,255,0.76);
+border:1px solid rgba(15,23,42,0.08);
+box-shadow:0 20px 70px rgba(15,23,42,0.12);
+}
+
+body.light-mode .nav-links a{
+color:#0f172a;
+}
+
+body.light-mode .hero::before{
+background:
+linear-gradient(to bottom,rgba(255,255,255,0.55),rgba(248,250,252,0.96)),
+radial-gradient(circle at top left,rgba(56,189,248,0.18),transparent 35%),
+radial-gradient(circle at top right,rgba(168,85,247,0.18),transparent 35%);
+}
+
+body.light-mode .hero p{
+color:#334155;
+}
+
+body.light-mode .floating-card,
+body.light-mode .stat-card,
+body.light-mode .about-card,
+body.light-mode .cta-box{
+background:rgba(255,255,255,0.82);
+border:1px solid #e2e8f0;
+box-shadow:0 25px 80px rgba(15,23,42,0.12);
+color:#0f172a;
+}
+
+body.light-mode .stat-card p,
+body.light-mode .about-card p,
+body.light-mode .section-dark .section-title p,
+body.light-mode .cta p{
+color:#475569;
+}
+
+body.light-mode .section-dark{
+background:#f1f5f9;
+color:#0f172a;
+}
+
+body.light-mode .about-card h3{
+color:#0369a1;
+}
+
+body.light-mode .badge{
+background:white;
+color:#0369a1;
+border:1px solid #dbeafe;
+}
+
+body.light-mode .cta{
+background:
+radial-gradient(circle at top left,rgba(56,189,248,0.12),transparent 35%),
+radial-gradient(circle at bottom right,rgba(168,85,247,0.12),transparent 35%),
+#f8fafc;
+}
+
+body.light-mode .footer{
+background:#e2e8f0;
+color:#334155;
+}
+
+body.light-mode .theme-toggle{
+background:#0f172a;
+color:white;
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(35px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes gradientMove{
+0%{
+background-position:0% 50%;
+}
+50%{
+background-position:100% 50%;
+}
+100%{
+background-position:0% 50%;
+}
+}
+
+@keyframes floatBlob{
+from{
+transform:translate(0,0) scale(1);
+}
+to{
+transform:translate(70px,60px) scale(1.18);
+}
+}
+
+@keyframes floatCard{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-18px);
+}
+}
+
+@keyframes spin{
+to{
+transform:rotate(360deg);
+}
+}
+
+@media(max-width:1000px){
+
+.floating-card{
+display:none;
+}
+
+.about-cards{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:900px){
+
+.navbar{
+top:12px;
+padding:16px;
+flex-direction:column;
+gap:14px;
+border-radius:22px;
+}
+
+.nav-links{
+flex-wrap:wrap;
+justify-content:center;
+gap:12px;
+}
+
+.hero h1{
+font-size:44px;
+letter-spacing:-1px;
+}
+
+.hero p{
+font-size:17px;
+}
+
+.stats{
+grid-template-columns:1fr;
+margin-top:0;
+}
+
+.section{
+padding:85px 20px;
+}
+
+.section-title h2{
+font-size:36px;
+}
+
+.premium-grid,
+.about-cards,
+.process-grid{
+grid-template-columns:1fr;
+}
+
+.cta h2{
+font-size:34px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="loader" id="loader">
+<div class="loader-ring"></div>
+</div>
+
+<div class="bg-glow">
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+</div>
+
+<div class="cursor-light" id="cursorLight"></div>
+
+<div class="navbar">
+
+<div class="logo">CollegeExperience</div>
+
+<div class="nav-links" id="navLinks">
+
+<button id="themeToggle" class="theme-toggle">🌙</button>
+
+<a href="#">Home</a>
+<a href="#why">Why Us</a>
+<a href="#about">About</a>
+<a href="reviews.html">Reviews</a>
+<a href="profile.html">Profile</a>
+
+<a href="login.html" id="loginLink">
+<button class="login-btn">Login</button>
+</a>
+
+<a href="signup.html" id="signupLink">
+<button class="signup-btn">Signup</button>
+</a>
+
+</div>
+
+</div>
+
+<section class="hero">
+
+<video autoplay muted loop playsinline>
+<source src="college.mp4" type="video/mp4">
+</video>
+
+<div class="floating-card float-one">🎓 Real Reviews</div>
+<div class="floating-card float-two">💬 Student Truth</div>
+<div class="floating-card float-three">🚀 Better Decisions</div>
+
+<div class="hero-content">
+
+<div class="badge"><span></span> India's honest student experience platform</div>
+
+<h1>
+Discover the <span>Real Truth</span><br>
+Behind Every College
+</h1>
+
+<p>
+College brochures show perfection. We show reality. Connect with real students,
+read honest experiences, and make smarter college decisions before it is too late.
+</p>
+
+<div class="hero-buttons">
+
+<a href="reviews.html">
+<button class="start-btn">Explore Real Experiences</button>
+</a>
+
+<a href="review.html">
+<button class="secondary-btn">Share Your Experience</button>
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="stats reveal">
+
+<div class="stat-card">
+<h3 id="statOne">100%</h3>
+<p>Student-first platform</p>
+</div>
+
+<div class="stat-card">
+<h3 id="statTwo">Real</h3>
+<p>College experiences</p>
+</div>
+
+<div class="stat-card">
+<h3 id="statThree">India</h3>
+<p>Focused community</p>
+</div>
+
+</section>
+
+<section class="section section-light" id="why">
+
+<div class="section-title reveal">
+
+<h2>Why <span>CollegeExperience?</span></h2>
+
+<p>
+Most platforms highlight only placements, rankings, buildings, and advertisements.
+CollegeExperience helps students understand the real picture — academics, hostel,
+culture, pressure, opportunities, and daily student life.
+</p>
+
+</div>
+
+<div class="premium-grid">
+
+<div class="premium-card reveal">
+<img src="student1.jpg" alt="Real student reviews">
+<div class="premium-card-content">
+<h3>Real Student Voices</h3>
+<p>Read experiences from students who actually live the college life every day, not only official brochures.</p>
+</div>
+</div>
+
+<div class="premium-card reveal">
+<img src="student2.jpg" alt="College reality">
+<div class="premium-card-content">
+<h3>No Marketing Filter</h3>
+<p>Understand the truth behind campus life, hostel rules, academics, food, pressure, and placements.</p>
+</div>
+</div>
+
+<div class="premium-card reveal">
+<img src="student3.jpg" alt="Smart college choice">
+<div class="premium-card-content">
+<h3>Smarter Decisions</h3>
+<p>Choose your college with confidence using honest student stories, practical details, and real feedback.</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section class="section section-dark" id="about">
+
+<div class="section-title reveal">
+
+<h2>Built for Students Who Want <span>Reality</span></h2>
+
+<p>
+CollegeExperience is created to become India's most honest student community,
+where students can share their real experience about college life openly.
+</p>
+
+</div>
+
+<div class="about-cards">
+
+<div class="about-card reveal">
+<h3>🎓 Campus Life</h3>
+<p>Know the real environment, events, clubs, seniors, friendships, and everyday college culture.</p>
+</div>
+
+<div class="about-card reveal">
+<h3>🏠 Hostel Reality</h3>
+<p>Discover rooms, food quality, restrictions, cleanliness, Wi-Fi, and daily living conditions.</p>
+</div>
+
+<div class="about-card reveal">
+<h3>💼 Placements</h3>
+<p>Understand internships, company visits, coding culture, packages, and real career opportunities.</p>
+</div>
+
+<div class="about-card reveal">
+<h3>📚 Academics</h3>
+<p>Learn about faculty, attendance pressure, exams, assignments, labs, and study environment.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="section section-light">
+
+<div class="section-title reveal">
+
+<h2>How It <span>Works</span></h2>
+
+<p>
+Simple process. Real value. Better decisions for future students.
+</p>
+
+</div>
+
+<div class="process-grid">
+
+<div class="process-card reveal">
+<div class="process-number">1</div>
+<h3>Search Colleges</h3>
+<p>Students can explore colleges and understand what real students are saying about them.</p>
+</div>
+
+<div class="process-card reveal">
+<div class="process-number">2</div>
+<h3>Read Real Reviews</h3>
+<p>Read honest experiences about academics, hostel, placements, faculty, and campus life.</p>
+</div>
+
+<div class="process-card reveal">
+<div class="process-number">3</div>
+<h3>Share Your Story</h3>
+<p>Logged-in students can submit reviews and help juniors make better college choices.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="cta">
+
+<div class="cta-box reveal">
+
+<h2>Ready to Know the <span>Real College Story?</span></h2>
+
+<p>
+Start exploring honest experiences or share your own college journey to help future students.
+</p>
+
+<a href="review.html">
+<button class="start-btn">Now Let's Get Started</button>
+</a>
+
+</div>
+
+</section>
+
+<footer class="footer">
+
+<p>© 2026 <strong>CollegeExperience.com</strong></p>
+<p>Helping students discover the real college experience.</p>
+
+</footer>
+
+<script type="module">
+
+import {
+auth,
+onAuthStateChanged,
+signOut
+}
+from "./firebase.js";
+
+const navLinks = document.getElementById("navLinks");
+const loginLink = document.getElementById("loginLink");
+const signupLink = document.getElementById("signupLink");
+const loader = document.getElementById("loader");
+const cursorLight = document.getElementById("cursorLight");
+const themeToggle = document.getElementById("themeToggle");
+
+window.addEventListener("load", function(){
+
+setTimeout(function(){
+loader.classList.add("hide");
+},700);
+
+});
+
+document.addEventListener("mousemove", function(e){
+
+cursorLight.style.left = e.clientX + "px";
+cursorLight.style.top = e.clientY + "px";
+
+});
+
+/* THEME SYSTEM */
+
+const savedTheme = localStorage.getItem("theme");
+
+if(savedTheme === "light"){
+
+document.body.classList.add("light-mode");
+
+themeToggle.innerHTML = "☀";
+
+}
+else{
+
+themeToggle.innerHTML = "🌙";
+
+}
+
+themeToggle.addEventListener("click", function(){
+
+document.body.classList.toggle("light-mode");
+
+if(document.body.classList.contains("light-mode")){
+
+localStorage.setItem("theme","light");
+
+themeToggle.innerHTML = "☀";
+
+}
+else{
+
+localStorage.setItem("theme","dark");
+
+themeToggle.innerHTML = "🌙";
+
+}
+
+});
+
+onAuthStateChanged(auth, function(user){
+
+if(user){
+
+loginLink.style.display = "none";
+signupLink.style.display = "none";
+
+if(!document.querySelector(".user-name")){
+
+const userName = user.displayName || user.email;
+
+const userBox = document.createElement("span");
+userBox.className = "user-name";
+userBox.innerText = userName;
+
+const logoutButton = document.createElement("button");
+logoutButton.className = "logout-btn";
+logoutButton.innerText = "Logout";
+
+logoutButton.addEventListener("click", async function(){
+
+await signOut(auth);
+
+alert("Logged out successfully");
+
+window.location.reload();
+
+});
+
+navLinks.appendChild(userBox);
+navLinks.appendChild(logoutButton);
+
+}
+
+}
+else{
+
+loginLink.style.display = "inline-block";
+signupLink.style.display = "inline-block";
+
+}
+
+});
+
+function reveal(){
+
+let reveals = document.querySelectorAll(".reveal");
+
+for(let i = 0; i < reveals.length; i++){
+
+let windowHeight = window.innerHeight;
+let elementTop = reveals[i].getBoundingClientRect().top;
+let visible = 120;
+
+if(elementTop < windowHeight - visible){
+reveals[i].classList.add("active");
+}
+
+}
+
+}
+
+window.addEventListener("scroll", reveal);
+window.addEventListener("load", reveal);
+
+</script>
+
+</body>
+</html>

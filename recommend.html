@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI College Recommendation | CollegeExperience</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+.animated-bg{
+position:fixed;
+inset:0;
+z-index:-10;
+background:
+radial-gradient(circle at top left,rgba(56,189,248,0.18),transparent 30%),
+radial-gradient(circle at top right,rgba(168,85,247,0.18),transparent 32%),
+radial-gradient(circle at bottom,rgba(99,102,241,0.15),transparent 30%),
+#050816;
+}
+
+.navbar{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+width:92%;
+max-width:1200px;
+padding:16px 28px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.16);
+backdrop-filter:blur(20px);
+border-radius:24px;
+z-index:100;
+}
+
+.logo{
+font-size:24px;
+font-weight:900;
+background:linear-gradient(135deg,#ffffff,#7dd3fc,#a78bfa,#f0abfc);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+display:flex;
+gap:18px;
+align-items:center;
+}
+
+.nav-links a{
+text-decoration:none;
+color:rgba(255,255,255,0.8);
+font-weight:700;
+font-size:14px;
+}
+
+.nav-links a:hover{
+color:white;
+}
+
+.hero{
+padding:160px 20px 50px;
+text-align:center;
+max-width:950px;
+margin:auto;
+}
+
+.badge{
+display:inline-block;
+padding:10px 18px;
+border-radius:50px;
+background:rgba(56,189,248,0.12);
+border:1px solid rgba(125,211,252,0.25);
+color:#bae6fd;
+font-weight:800;
+margin-bottom:22px;
+}
+
+.hero h1{
+font-size:68px;
+line-height:1.05;
+font-weight:900;
+letter-spacing:-3px;
+margin-bottom:20px;
+}
+
+.hero h1 span{
+background:linear-gradient(135deg,#38bdf8,#a855f7,#f0abfc);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+font-size:19px;
+line-height:1.8;
+color:rgba(255,255,255,0.7);
+}
+
+.engine-box{
+max-width:1100px;
+margin:30px auto 80px;
+padding:30px;
+border-radius:34px;
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.14);
+backdrop-filter:blur(22px);
+box-shadow:0 30px 90px rgba(0,0,0,0.38);
+}
+
+.engine-title{
+margin-bottom:25px;
+}
+
+.engine-title h2{
+font-size:34px;
+margin-bottom:10px;
+}
+
+.engine-title p{
+color:rgba(255,255,255,0.65);
+line-height:1.7;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.form-group{
+margin-bottom:20px;
+}
+
+label{
+display:block;
+margin-bottom:9px;
+font-weight:800;
+color:#dbeafe;
+}
+
+select,input{
+width:100%;
+padding:16px;
+border:none;
+outline:none;
+border-radius:18px;
+font-size:15px;
+background:rgba(255,255,255,0.95);
+color:#111827;
+}
+
+.interest-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:14px;
+margin:15px 0 25px;
+}
+
+.interest-card{
+padding:16px;
+border-radius:18px;
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.13);
+cursor:pointer;
+transition:0.3s;
+font-weight:800;
+text-align:center;
+}
+
+.interest-card:hover,
+.interest-card.active{
+background:linear-gradient(135deg,#38bdf8,#6366f1,#a855f7);
+transform:translateY(-4px);
+}
+
+.recommend-btn{
+width:100%;
+padding:18px;
+border:none;
+border-radius:20px;
+background:linear-gradient(135deg,#38bdf8,#6366f1,#a855f7);
+color:white;
+font-size:17px;
+font-weight:900;
+cursor:pointer;
+box-shadow:0 18px 45px rgba(99,102,241,0.45);
+transition:0.3s;
+}
+
+.recommend-btn:hover{
+transform:translateY(-4px);
+}
+
+.result-title{
+max-width:1100px;
+margin:0 auto 20px;
+padding:0 20px;
+display:none;
+}
+
+.result-title h2{
+font-size:36px;
+}
+
+.result-title p{
+color:rgba(255,255,255,0.65);
+margin-top:8px;
+}
+
+.results{
+max-width:1100px;
+margin:0 auto 90px;
+padding:0 20px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.result-card{
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.13);
+backdrop-filter:blur(20px);
+border-radius:28px;
+overflow:hidden;
+box-shadow:0 25px 80px rgba(0,0,0,0.35);
+transition:0.35s;
+}
+
+.result-card:hover{
+transform:translateY(-10px);
+}
+
+.result-image{
+height:190px;
+background-size:cover;
+background-position:center;
+}
+
+.result-content{
+padding:24px;
+}
+
+.result-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:14px;
+}
+
+.result-type{
+padding:7px 13px;
+border-radius:50px;
+background:rgba(56,189,248,0.14);
+color:#93c5fd;
+font-size:12px;
+font-weight:900;
+}
+
+.match-score{
+color:#86efac;
+font-weight:900;
+}
+
+.result-card h3{
+font-size:24px;
+margin-bottom:10px;
+}
+
+.result-card p{
+color:rgba(255,255,255,0.7);
+line-height:1.7;
+font-size:14px;
+margin-bottom:14px;
+}
+
+.reason{
+padding:14px;
+border-radius:18px;
+background:rgba(34,197,94,0.10);
+border:1px solid rgba(34,197,94,0.18);
+color:#bbf7d0 !important;
+font-weight:700;
+}
+
+.card-buttons{
+display:flex;
+gap:12px;
+margin-top:18px;
+}
+
+.card-buttons a{
+flex:1;
+text-align:center;
+padding:12px;
+border-radius:14px;
+text-decoration:none;
+font-weight:800;
+font-size:14px;
+}
+
+.card-buttons a:first-child{
+background:linear-gradient(135deg,#38bdf8,#6366f1);
+color:white;
+}
+
+.card-buttons a:last-child{
+background:rgba(255,255,255,0.08);
+color:white;
+border:1px solid rgba(255,255,255,0.12);
+}
+
+.footer{
+background:#020617;
+padding:34px 20px;
+text-align:center;
+color:rgba(255,255,255,0.65);
+}
+
+@media(max-width:800px){
+.navbar{
+top:12px;
+padding:16px;
+flex-direction:column;
+gap:14px;
+}
+
+.nav-links{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.hero h1{
+font-size:42px;
+letter-spacing:-1px;
+}
+
+.form-grid{
+grid-template-columns:1fr;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="animated-bg"></div>
+
+<div class="navbar">
+<div class="logo">CollegeExperience</div>
+
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="colleges.html">Colleges</a>
+<a href="reviews.html">Reviews</a>
+<a href="review.html">Write Review</a>
+<a href="profile.html">Profile</a>
+</div>
+</div>
+
+<section class="hero">
+<div class="badge">AI-powered college guidance</div>
+
+<h1>
+Find Colleges That <span>Actually Fit You</span>
+</h1>
+
+<p>
+Answer a few simple questions and our recommendation engine will suggest colleges
+based on your interests, priorities, location preference and student-life expectations.
+</p>
+</section>
+
+<section class="engine-box">
+
+<div class="engine-title">
+<h2>Tell Us What You Want</h2>
+<p>
+This is the first version of the AI engine. It uses smart scoring rules now and can later be upgraded with ChatGPT/Gemini API.
+</p>
+</div>
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Preferred College Type</label>
+<select id="collegeType">
+<option value="">Any Type</option>
+<option value="IIT">IIT</option>
+<option value="NIT">NIT</option>
+<option value="IIIT">IIIT</option>
+<option value="University">University</option>
+<option value="Private">Private</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Preferred State</label>
+<select id="statePref">
+<option value="">Any State</option>
+<option value="Delhi">Delhi</option>
+<option value="Uttar Pradesh">Uttar Pradesh</option>
+<option value="Maharashtra">Maharashtra</option>
+<option value="Tamil Nadu">Tamil Nadu</option>
+<option value="Karnataka">Karnataka</option>
+<option value="Telangana">Telangana</option>
+<option value="Rajasthan">Rajasthan</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Minimum Rating</label>
+<select id="minRating">
+<option value="0">Any Rating</option>
+<option value="4.0">4.0+</option>
+<option value="4.3">4.3+</option>
+<option value="4.5">4.5+</option>
+<option value="4.7">4.7+</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Your Priority</label>
+<select id="priority">
+<option value="balanced">Balanced</option>
+<option value="placements">Placements</option>
+<option value="coding">Coding Culture</option>
+<option value="hostel">Hostel Life</option>
+<option value="campus">Campus Life</option>
+<option value="affordable">Affordable / Value</option>
+</select>
+</div>
+
+</div>
+
+<label>Choose Your Interests</label>
+
+<div class="interest-grid">
+
+<div class="interest-card" data-interest="placements">💼 Placements</div>
+<div class="interest-card" data-interest="coding">💻 Coding</div>
+<div class="interest-card" data-interest="hostel">🏠 Hostel</div>
+<div class="interest-card" data-interest="campus">🎉 Campus Life</div>
+<div class="interest-card" data-interest="academics">📚 Academics</div>
+<div class="interest-card" data-interest="lowfees">💰 Low Fees</div>
+
+</div>
+
+<button class="recommend-btn" id="recommendBtn">
+Generate AI Recommendations
+</button>
+
+</section>
+
+<div class="result-title" id="resultTitle">
+<h2>Your Recommended Colleges</h2>
+<p>Ranked using your selected preferences and smart scoring.</p>
+</div>
+
+<section class="results" id="results"></section>
+
+<footer class="footer">
+<p>© 2026 CollegeExperience.com</p>
+<p>AI guidance for better college decisions.</p>
+</footer>
+
+<script>
+
+const colleges = [
+{
+name:"IIT Bombay",
+city:"Mumbai",
+state:"Maharashtra",
+type:"IIT",
+rating:4.9,
+image:"college-bg.jpg",
+strengths:["placements","coding","academics","campus"],
+fees:"medium"
+},
+{
+name:"IIT Delhi",
+city:"New Delhi",
+state:"Delhi",
+type:"IIT",
+rating:4.8,
+image:"iit-delhi.jpg",
+strengths:["placements","coding","academics"],
+fees:"medium"
+},
+{
+name:"BITS Pilani",
+city:"Pilani",
+state:"Rajasthan",
+type:"Private",
+rating:4.8,
+image:"college-bg.jpg",
+strengths:["placements","coding","campus"],
+fees:"high"
+},
+{
+name:"NIT Trichy",
+city:"Tiruchirappalli",
+state:"Tamil Nadu",
+type:"NIT",
+rating:4.7,
+image:"college-bg.jpg",
+strengths:["placements","academics","hostel"],
+fees:"low"
+},
+{
+name:"IIIT Hyderabad",
+city:"Hyderabad",
+state:"Telangana",
+type:"IIIT",
+rating:4.8,
+image:"college-bg.jpg",
+strengths:["coding","placements","academics"],
+fees:"medium"
+},
+{
+name:"IIT Madras",
+city:"Chennai",
+state:"Tamil Nadu",
+type:"IIT",
+rating:4.8,
+image:"college-bg.jpg",
+strengths:["placements","academics","campus"],
+fees:"medium"
+},
+{
+name:"IIIT Allahabad",
+city:"Prayagraj",
+state:"Uttar Pradesh",
+type:"IIIT",
+rating:4.4,
+image:"college-bg.jpg",
+strengths:["coding","placements"],
+fees:"low"
+},
+{
+name:"Banaras Hindu University",
+city:"Varanasi",
+state:"Uttar Pradesh",
+type:"University",
+rating:4.5,
+image:"college-bg.jpg",
+strengths:["academics","campus","lowfees"],
+fees:"low"
+},
+{
+name:"Delhi University",
+city:"Delhi",
+state:"Delhi",
+type:"University",
+rating:4.4,
+image:"college-bg.jpg",
+strengths:["campus","academics","lowfees"],
+fees:"low"
+},
+{
+name:"VIT Vellore",
+city:"Vellore",
+state:"Tamil Nadu",
+type:"Private",
+rating:4.2,
+image:"college-bg.jpg",
+strengths:["campus","placements","hostel"],
+fees:"high"
+},
+{
+name:"Manipal University",
+city:"Manipal",
+state:"Karnataka",
+type:"Private",
+rating:4.2,
+image:"college-bg.jpg",
+strengths:["campus","hostel"],
+fees:"high"
+},
+{
+name:"Amity University",
+city:"Noida",
+state:"Uttar Pradesh",
+type:"Private",
+rating:3.9,
+image:"college-bg.jpg",
+strengths:["campus","hostel"],
+fees:"high"
+}
+];
+
+const interestCards = document.querySelectorAll(".interest-card");
+const recommendBtn = document.getElementById("recommendBtn");
+const results = document.getElementById("results");
+const resultTitle = document.getElementById("resultTitle");
+
+let selectedInterests = [];
+
+interestCards.forEach(function(card){
+
+card.addEventListener("click", function(){
+
+const interest = card.dataset.interest;
+
+if(selectedInterests.includes(interest)){
+
+selectedInterests = selectedInterests.filter(item => item !== interest);
+card.classList.remove("active");
+
+}
+else{
+
+selectedInterests.push(interest);
+card.classList.add("active");
+
+}
+
+});
+
+});
+
+function calculateScore(college,prefs){
+
+let score = 0;
+let reasons = [];
+
+score += college.rating * 10;
+
+if(prefs.type && college.type === prefs.type){
+score += 20;
+reasons.push("Matches your preferred college type");
+}
+
+if(prefs.state && college.state === prefs.state){
+score += 15;
+reasons.push("Located in your preferred state");
+}
+
+if(college.rating >= prefs.minRating){
+score += 10;
+}
+
+prefs.interests.forEach(function(interest){
+
+if(college.strengths.includes(interest)){
+score += 12;
+reasons.push("Strong in " + interest);
+}
+
+});
+
+if(prefs.priority !== "balanced" && college.strengths.includes(prefs.priority)){
+score += 18;
+reasons.push("Best match for your main priority");
+}
+
+if(prefs.priority === "affordable" && college.fees === "low"){
+score += 18;
+reasons.push("Good value and affordable option");
+}
+
+if(reasons.length === 0){
+reasons.push("Balanced profile based on rating and student experience");
+}
+
+return {
+...college,
+score:Math.round(score),
+reasons:reasons
+};
+
+}
+
+function renderResults(list){
+
+results.innerHTML = "";
+resultTitle.style.display = "block";
+
+if(list.length === 0){
+
+results.innerHTML = `
+<div class="result-card">
+<div class="result-content">
+<h3>No Match Found</h3>
+<p>Try changing your filters or selecting fewer conditions.</p>
+</div>
+</div>
+`;
+
+return;
+
+}
+
+list.forEach(function(college){
+
+const card = document.createElement("div");
+card.className = "result-card";
+
+card.innerHTML = `
+<div class="result-image" style="background-image:url('${college.image}')"></div>
+
+<div class="result-content">
+
+<div class="result-top">
+<span class="result-type">${college.type}</span>
+<span class="match-score">${college.score}% Match</span>
+</div>
+
+<h3>${college.name}</h3>
+
+<p>📍 ${college.city}, ${college.state}</p>
+
+<p>⭐ Rating: ${college.rating}/5</p>
+
+<p class="reason">
+${college.reasons[0]}
+</p>
+
+<div class="card-buttons">
+<a href="college.html?name=${encodeURIComponent(college.name)}">View Details</a>
+<a href="reviews.html?college=${encodeURIComponent(college.name)}">Reviews</a>
+</div>
+
+</div>
+`;
+
+results.appendChild(card);
+
+});
+
+}
+
+recommendBtn.addEventListener("click", function(){
+
+const prefs = {
+type:document.getElementById("collegeType").value,
+state:document.getElementById("statePref").value,
+minRating:Number(document.getElementById("minRating").value),
+priority:document.getElementById("priority").value,
+interests:selectedInterests
+};
+
+let filtered = colleges.filter(college => college.rating >= prefs.minRating);
+
+if(prefs.type){
+filtered = filtered.filter(college => college.type === prefs.type);
+}
+
+if(prefs.state){
+filtered = filtered.filter(college => college.state === prefs.state);
+}
+
+let scored = filtered.map(college => calculateScore(college,prefs));
+
+scored.sort((a,b) => b.score - a.score);
+
+renderResults(scored.slice(0,6));
+
+window.scrollTo({
+top:resultTitle.offsetTop - 90,
+behavior:"smooth"
+});
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>College Details | CollegeExperience</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+/* PREMIUM BACKGROUND */
+
+.animated-bg{
+position:fixed;
+inset:0;
+overflow:hidden;
+z-index:-20;
+background:
+radial-gradient(circle at top left,rgba(56,189,248,0.18),transparent 30%),
+radial-gradient(circle at top right,rgba(168,85,247,0.18),transparent 32%),
+radial-gradient(circle at bottom center,rgba(99,102,241,0.15),transparent 30%),
+#050816;
+}
+
+.glow{
+position:absolute;
+width:430px;
+height:430px;
+border-radius:50%;
+filter:blur(95px);
+opacity:0.45;
+animation:floatGlow 14s infinite alternate ease-in-out;
+}
+
+.glow1{
+background:#38bdf8;
+top:-10%;
+left:-5%;
+}
+
+.glow2{
+background:#a855f7;
+top:10%;
+right:-10%;
+animation-delay:2s;
+}
+
+.glow3{
+background:#6366f1;
+bottom:-15%;
+left:35%;
+animation-delay:4s;
+}
+
+.mouse-light{
+position:fixed;
+width:450px;
+height:450px;
+border-radius:50%;
+background:radial-gradient(circle,rgba(125,211,252,0.10),transparent 65%);
+pointer-events:none;
+transform:translate(-50%,-50%);
+z-index:-5;
+}
+
+/* LOADER */
+
+.loader{
+position:fixed;
+inset:0;
+background:#020617;
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:99999;
+transition:0.8s ease;
+}
+
+.loader.hide{
+opacity:0;
+visibility:hidden;
+}
+
+.loader-ring{
+width:85px;
+height:85px;
+border-radius:50%;
+border:4px solid rgba(255,255,255,0.12);
+border-top-color:#38bdf8;
+animation:spin 1s linear infinite;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+width:92%;
+max-width:1200px;
+padding:16px 28px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.16);
+backdrop-filter:blur(18px);
+border-radius:24px;
+z-index:100;
+box-shadow:0 20px 60px rgba(0,0,0,0.35);
+}
+
+.logo{
+font-size:25px;
+font-weight:900;
+background:linear-gradient(135deg,#ffffff,#7dd3fc,#a78bfa,#f0abfc);
+background-size:300% 300%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:gradientMove 5s ease infinite;
+}
+
+.nav-links{
+display:flex;
+gap:18px;
+align-items:center;
+}
+
+.nav-links a{
+text-decoration:none;
+color:rgba(255,255,255,0.78);
+font-size:14px;
+font-weight:700;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+color:white;
+transform:translateY(-2px);
+}
+
+.nav-btn{
+padding:11px 20px;
+border-radius:50px;
+background:linear-gradient(135deg,#38bdf8,#6366f1,#a855f7);
+color:white !important;
+box-shadow:0 12px 35px rgba(99,102,241,0.4);
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+padding:170px 7% 80px;
+display:grid;
+grid-template-columns:1.1fr 0.9fr;
+gap:55px;
+align-items:center;
+position:relative;
+}
+
+.badge{
+display:inline-block;
+padding:10px 18px;
+border-radius:50px;
+background:rgba(56,189,248,0.14);
+border:1px solid rgba(125,211,252,0.25);
+color:#bae6fd;
+font-size:14px;
+font-weight:800;
+margin-bottom:24px;
+}
+
+.hero h1{
+font-size:74px;
+line-height:1.03;
+font-weight:900;
+letter-spacing:-4px;
+margin-bottom:22px;
+}
+
+.hero h1 span{
+background:linear-gradient(135deg,#38bdf8,#a78bfa,#f0abfc);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+font-size:19px;
+line-height:1.9;
+color:rgba(255,255,255,0.72);
+margin-bottom:35px;
+}
+
+.hero-buttons{
+display:flex;
+gap:16px;
+flex-wrap:wrap;
+}
+
+.hero-buttons a{
+text-decoration:none;
+padding:16px 30px;
+border-radius:50px;
+font-weight:800;
+transition:0.35s;
+}
+
+.primary-btn{
+background:linear-gradient(135deg,#38bdf8,#6366f1);
+color:white;
+box-shadow:0 15px 40px rgba(99,102,241,0.35);
+}
+
+.secondary-btn{
+border:1px solid rgba(255,255,255,0.2);
+color:white;
+background:rgba(255,255,255,0.08);
+}
+
+.hero-buttons a:hover{
+transform:translateY(-5px);
+}
+
+/* TAGS */
+
+.tag-row{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+margin-top:28px;
+}
+
+.tag{
+padding:10px 16px;
+border-radius:50px;
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.12);
+font-size:13px;
+font-weight:700;
+}
+
+/* HERO CARD */
+
+.hero-card{
+background:rgba(255,255,255,0.09);
+border:1px solid rgba(255,255,255,0.15);
+backdrop-filter:blur(20px);
+border-radius:34px;
+overflow:hidden;
+box-shadow:0 30px 90px rgba(0,0,0,0.4);
+transition:0.4s;
+}
+
+.hero-card:hover{
+transform:translateY(-10px);
+}
+
+.hero-image{
+height:300px;
+background-size:cover;
+background-position:center;
+}
+
+.hero-info{
+padding:32px;
+}
+
+.info-row{
+display:flex;
+justify-content:space-between;
+padding:16px 0;
+border-bottom:1px solid rgba(255,255,255,0.1);
+color:rgba(255,255,255,0.75);
+}
+
+.info-row strong{
+color:white;
+}
+
+/* STATS */
+
+.stats{
+padding:30px 7% 90px;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:24px;
+}
+
+.stat-card{
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.13);
+border-radius:26px;
+padding:34px;
+text-align:center;
+backdrop-filter:blur(16px);
+transition:0.35s;
+}
+
+.stat-card:hover{
+transform:translateY(-8px);
+border-color:rgba(125,211,252,0.4);
+}
+
+.stat-card h2{
+font-size:40px;
+color:#7dd3fc;
+margin-bottom:10px;
+}
+
+.stat-card p{
+color:rgba(255,255,255,0.65);
+font-size:14px;
+}
+
+/* ABOUT */
+
+.about{
+padding:90px 7%;
+}
+
+.about-box{
+max-width:1100px;
+margin:auto;
+padding:45px;
+border-radius:34px;
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.12);
+backdrop-filter:blur(18px);
+}
+
+.about h2{
+font-size:48px;
+margin-bottom:24px;
+}
+
+.about p{
+font-size:18px;
+line-height:1.95;
+color:rgba(255,255,255,0.72);
+}
+
+/* REVIEW PREVIEW */
+
+.review-preview{
+padding:0 7% 90px;
+}
+
+.preview-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:24px;
+}
+
+.preview-card{
+padding:28px;
+border-radius:28px;
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.12);
+backdrop-filter:blur(18px);
+transition:0.35s;
+}
+
+.preview-card:hover{
+transform:translateY(-10px);
+}
+
+.preview-card h3{
+font-size:20px;
+margin-bottom:12px;
+}
+
+.preview-card p{
+font-size:15px;
+line-height:1.8;
+color:rgba(255,255,255,0.68);
+}
+
+/* CTA */
+
+.cta{
+margin:90px 7%;
+padding:75px 35px;
+text-align:center;
+border-radius:38px;
+background:linear-gradient(135deg,#2563eb,#7c3aed);
+box-shadow:0 30px 90px rgba(37,99,235,0.35);
+}
+
+.cta h2{
+font-size:48px;
+margin-bottom:16px;
+}
+
+.cta p{
+max-width:760px;
+margin:auto;
+font-size:18px;
+line-height:1.9;
+color:#dbeafe;
+margin-bottom:34px;
+}
+
+.cta a{
+display:inline-block;
+text-decoration:none;
+padding:16px 34px;
+background:white;
+color:#2563eb;
+border-radius:50px;
+font-weight:900;
+transition:0.3s;
+}
+
+.cta a:hover{
+transform:translateY(-5px);
+}
+
+/* FOOTER */
+
+.footer{
+background:#020617;
+padding:36px 20px;
+text-align:center;
+color:rgba(255,255,255,0.65);
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar{
+width:10px;
+}
+
+::-webkit-scrollbar-track{
+background:#020617;
+}
+
+::-webkit-scrollbar-thumb{
+background:linear-gradient(#38bdf8,#a855f7);
+border-radius:50px;
+}
+
+/* ANIMATION */
+
+@keyframes gradientMove{
+0%{
+background-position:0% 50%;
+}
+50%{
+background-position:100% 50%;
+}
+100%{
+background-position:0% 50%;
+}
+}
+
+@keyframes floatGlow{
+from{
+transform:translate(0,0) scale(1);
+}
+to{
+transform:translate(80px,60px) scale(1.15);
+}
+}
+
+@keyframes spin{
+to{
+transform:rotate(360deg);
+}
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+.hero{
+grid-template-columns:1fr;
+}
+
+.preview-grid{
+grid-template-columns:1fr;
+}
+
+.hero h1{
+font-size:52px;
+}
+
+.stats{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:700px){
+
+.navbar{
+top:12px;
+padding:16px;
+flex-direction:column;
+gap:14px;
+}
+
+.nav-links{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.hero{
+padding-top:190px;
+}
+
+.hero h1{
+font-size:40px;
+letter-spacing:-1px;
+}
+
+.stats{
+grid-template-columns:1fr;
+}
+
+.cta h2{
+font-size:34px;
+}
+
+.about h2{
+font-size:36px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="loader" id="loader">
+<div class="loader-ring"></div>
+</div>
+
+<div class="animated-bg">
+
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+<div class="glow glow3"></div>
+
+</div>
+
+<div class="mouse-light" id="mouseLight"></div>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<div class="logo">CollegeExperience</div>
+
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="colleges.html">Colleges</a>
+<a href="reviews.html">Reviews</a>
+<a href="login.html">Login</a>
+<a href="signup.html" class="nav-btn">Signup</a>
+</div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-text">
+
+<div class="badge" id="collegeType">College</div>
+
+<h1>
+Explore <span id="collegeName">College</span>
+</h1>
+
+<p id="collegeAbout">
+Discover honest student experiences, campus life, placements, academics,
+hostel life and real college reality before making your decision.
+</p>
+
+<div class="hero-buttons">
+<a href="#" id="reviewsBtn" class="primary-btn">Read Student Reviews</a>
+<a href="review.html" class="secondary-btn">Write Experience</a>
+</div>
+
+<div class="tag-row">
+
+<div class="tag">🎓 Campus Life</div>
+<div class="tag">💼 Placements</div>
+<div class="tag">🏠 Hostel</div>
+<div class="tag">📚 Academics</div>
+<div class="tag">🎉 Fests</div>
+
+</div>
+
+</div>
+
+<div class="hero-card">
+
+<div class="hero-image" id="collegeImage"></div>
+
+<div class="hero-info">
+
+<div class="info-row">
+<span>City</span>
+<strong id="collegeCity">-</strong>
+</div>
+
+<div class="info-row">
+<span>State</span>
+<strong id="collegeState">-</strong>
+</div>
+
+<div class="info-row">
+<span>Type</span>
+<strong id="collegeTypeInfo">-</strong>
+</div>
+
+<div class="info-row">
+<span>Rating</span>
+<strong id="collegeRating">-</strong>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- STATS -->
+
+<section class="stats">
+
+<div class="stat-card">
+<h2 id="statRating">4.5</h2>
+<p>Average Rating</p>
+</div>
+
+<div class="stat-card">
+<h2>Real</h2>
+<p>Student Reviews</p>
+</div>
+
+<div class="stat-card">
+<h2>360°</h2>
+<p>Campus Reality</p>
+</div>
+
+<div class="stat-card">
+<h2>Free</h2>
+<p>Student Guidance</p>
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about">
+
+<div class="about-box">
+
+<h2 id="aboutTitle">About This College</h2>
+
+<p id="aboutText">
+This college page helps students understand real experiences shared by students.
+</p>
+
+</div>
+
+</section>
+
+<!-- REVIEW PREVIEW -->
+
+<section class="review-preview">
+
+<div class="preview-grid">
+
+<div class="preview-card">
+<h3>🎓 Academics</h3>
+<p>
+Students discuss teachers, attendance, labs, pressure,
+assignments and study culture.
+</p>
+</div>
+
+<div class="preview-card">
+<h3>💼 Placements</h3>
+<p>
+Explore internship culture, companies, coding environment,
+packages and opportunities.
+</p>
+</div>
+
+<div class="preview-card">
+<h3>🏠 Hostel Life</h3>
+<p>
+Know about rooms, food, restrictions, WiFi,
+friends and hostel reality.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+
+<h2>Have You Studied Here?</h2>
+
+<p>
+Share your honest experience and help future students choose the right college.
+</p>
+
+<a href="review.html">Share Your Experience</a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<p>© 2026 CollegeExperience.com</p>
+
+<p>
+Helping students discover the real college experience.
+</p>
+
+</footer>
+
+<script>
+
+/* LOADER */
+
+const loader = document.getElementById("loader");
+
+window.addEventListener("load", function(){
+
+setTimeout(function(){
+loader.classList.add("hide");
+},700);
+
+});
+
+/* MOUSE LIGHT */
+
+const mouseLight = document.getElementById("mouseLight");
+
+document.addEventListener("mousemove", function(e){
+
+mouseLight.style.left = e.clientX + "px";
+mouseLight.style.top = e.clientY + "px";
+
+});
+
+/* COLLEGES */
+
+const colleges = [
+
+{ name:"IIT Delhi", city:"New Delhi", state:"Delhi", type:"IIT", rating:"4.8", image:"iit-delhi.jpg" },
+
+{ name:"IIT Bombay", city:"Mumbai", state:"Maharashtra", type:"IIT", rating:"4.9", image:"college-bg.jpg" },
+
+{ name:"IIT Madras", city:"Chennai", state:"Tamil Nadu", type:"IIT", rating:"4.8", image:"college-bg.jpg" },
+
+{ name:"BITS Pilani", city:"Pilani", state:"Rajasthan", type:"Private", rating:"4.8", image:"college-bg.jpg" },
+
+{ name:"VIT Vellore", city:"Vellore", state:"Tamil Nadu", type:"Private", rating:"4.2", image:"college-bg.jpg" },
+
+{ name:"NIT Trichy", city:"Tiruchirappalli", state:"Tamil Nadu", type:"NIT", rating:"4.7", image:"college-bg.jpg" }
+
+];
+
+/* URL */
+
+const params = new URLSearchParams(window.location.search);
+
+const collegeNameFromURL = params.get("name");
+
+let selectedCollege = colleges.find(college =>
+
+college.name.toLowerCase() ===
+decodeURIComponent(collegeNameFromURL || "")
+.toLowerCase()
+
+);
+
+if(!selectedCollege){
+
+selectedCollege = {
+
+name:"College Not Found",
+city:"-",
+state:"-",
+type:"Unknown",
+rating:"0.0",
+image:"college-bg.jpg"
+
+};
+
+}
+
+/* DYNAMIC DATA */
+
+document.title =
+selectedCollege.name + " | CollegeExperience";
+
+document.getElementById("collegeName").innerText =
+selectedCollege.name;
+
+document.getElementById("collegeType").innerText =
+selectedCollege.type + " College";
+
+document.getElementById("collegeCity").innerText =
+selectedCollege.city;
+
+document.getElementById("collegeState").innerText =
+selectedCollege.state;
+
+document.getElementById("collegeTypeInfo").innerText =
+selectedCollege.type;
+
+document.getElementById("collegeRating").innerText =
+"⭐ " + selectedCollege.rating + "/5";
+
+document.getElementById("statRating").innerText =
+selectedCollege.rating;
+
+document.getElementById("aboutTitle").innerText =
+"About " + selectedCollege.name;
+
+document.getElementById("collegeImage").style.backgroundImage =
+"url('" + selectedCollege.image + "')";
+
+document.getElementById("collegeAbout").innerText =
+selectedCollege.name +
+" is listed on CollegeExperience so students can explore real opinions about academics, placements, hostel life, campus culture, opportunities and overall college reality.";
+
+document.getElementById("aboutText").innerText =
+"On this page, students can understand the real experience of " +
+selectedCollege.name +
+". Reviews can include academics, placements, hostel facilities, campus environment, restrictions, clubs, fests, internships, seniors, faculty and the overall student journey.";
+
+document.getElementById("reviewsBtn").href =
+"reviews.html?college=" +
+encodeURIComponent(selectedCollege.name);
+
+</script>
+
+</body>
+</html>

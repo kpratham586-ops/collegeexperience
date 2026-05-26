@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Profile | CollegeExperience</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+min-height:100vh;
+background:#050816;
+color:white;
+padding:30px;
+}
+
+.profile-wrapper{
+max-width:1000px;
+margin:auto;
+padding-top:40px;
+}
+
+.nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:35px;
+}
+
+.logo{
+font-size:26px;
+font-weight:900;
+background:linear-gradient(135deg,#ffffff,#7dd3fc,#a78bfa);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.nav a{
+color:#7dd3fc;
+text-decoration:none;
+font-weight:800;
+}
+
+.profile-card{
+background:rgba(255,255,255,0.09);
+border:1px solid rgba(255,255,255,0.16);
+backdrop-filter:blur(22px);
+border-radius:34px;
+padding:40px;
+box-shadow:0 30px 100px rgba(0,0,0,0.45);
+}
+
+.profile-header{
+margin-bottom:35px;
+}
+
+.profile-info h1{
+font-size:38px;
+margin-bottom:10px;
+}
+
+.profile-info p{
+color:rgba(255,255,255,0.72);
+margin-bottom:8px;
+font-weight:600;
+}
+
+.badge{
+display:inline-block;
+margin-top:10px;
+padding:8px 14px;
+border-radius:999px;
+background:rgba(56,189,248,0.15);
+border:1px solid rgba(56,189,248,0.45);
+color:#7dd3fc;
+font-weight:800;
+font-size:14px;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.form-group{
+margin-bottom:18px;
+}
+
+label{
+display:block;
+margin-bottom:8px;
+font-weight:700;
+color:rgba(255,255,255,0.82);
+}
+
+input,textarea{
+width:100%;
+padding:15px;
+border-radius:16px;
+border:1px solid rgba(255,255,255,0.16);
+background:rgba(255,255,255,0.1);
+color:white;
+outline:none;
+font-size:15px;
+}
+
+input::placeholder,
+textarea::placeholder{
+color:rgba(255,255,255,0.45);
+}
+
+textarea{
+height:120px;
+resize:none;
+}
+
+input:focus,textarea:focus{
+border-color:#38bdf8;
+box-shadow:0 0 0 4px rgba(56,189,248,0.14);
+}
+
+.btn{
+width:100%;
+padding:15px;
+border:none;
+border-radius:18px;
+background:linear-gradient(135deg,#38bdf8,#6366f1,#a855f7);
+color:white;
+font-size:16px;
+font-weight:900;
+cursor:pointer;
+transition:0.3s;
+margin-top:10px;
+}
+
+.btn:hover{
+transform:translateY(-3px);
+box-shadow:0 15px 35px rgba(56,189,248,0.25);
+}
+
+.logout-btn{
+background:rgba(239,68,68,0.18);
+border:1px solid rgba(248,113,113,0.55);
+margin-top:15px;
+}
+
+.logout-btn:hover{
+box-shadow:0 15px 35px rgba(239,68,68,0.22);
+}
+
+.status{
+margin-top:18px;
+color:#7dd3fc;
+font-weight:700;
+text-align:center;
+}
+
+.info-box{
+margin-top:25px;
+padding:18px;
+border-radius:20px;
+background:rgba(15,23,42,0.75);
+border:1px solid rgba(255,255,255,0.12);
+}
+
+.info-box h3{
+margin-bottom:10px;
+color:#7dd3fc;
+}
+
+.info-box p{
+color:rgba(255,255,255,0.7);
+line-height:1.6;
+font-size:14px;
+}
+
+@media(max-width:768px){
+
+body{
+padding:18px;
+}
+
+.form-grid{
+grid-template-columns:1fr;
+}
+
+.profile-card{
+padding:25px;
+}
+
+.profile-info h1{
+font-size:28px;
+}
+
+.nav{
+flex-direction:column;
+gap:14px;
+align-items:flex-start;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="profile-wrapper">
+
+<div class="nav">
+<div class="logo">CollegeExperience</div>
+<a href="index.html">← Back to Home</a>
+</div>
+
+<div class="profile-card">
+
+<div class="profile-header">
+<div class="profile-info">
+<h1 id="profileName">Loading...</h1>
+<p id="profileEmail">Loading email...</p>
+<span class="badge" id="verifiedBadge">Student Profile</span>
+</div>
+</div>
+
+<form id="profileForm">
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Full Name</label>
+<input type="text" id="fullName" placeholder="Enter full name">
+</div>
+
+<div class="form-group">
+<label>College Name</label>
+<input type="text" id="collegeName" placeholder="Enter college name">
+</div>
+
+</div>
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Course / Branch</label>
+<input type="text" id="courseName" placeholder="Example: B.Tech Chemical">
+</div>
+
+<div class="form-group">
+<label>Year / Batch</label>
+<input type="text" id="studentYear" placeholder="Example: 1st Year / 2028">
+</div>
+
+</div>
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>City</label>
+<input type="text" id="cityName" placeholder="Example: Prayagraj">
+</div>
+
+<div class="form-group">
+<label>Student Type</label>
+<input type="text" id="studentType" placeholder="Example: Hosteller / Day Scholar">
+</div>
+
+</div>
+
+<div class="form-group">
+<label>Bio</label>
+<textarea id="bio" placeholder="Write something about yourself..."></textarea>
+</div>
+
+<button type="submit" class="btn" id="saveBtn">Save Profile</button>
+
+<button type="button" class="btn logout-btn" id="logoutBtn">Logout</button>
+
+<p class="status" id="statusMsg"></p>
+
+</form>
+
+<div class="info-box">
+<h3>Profile Use</h3>
+<p>
+This profile will help CollegeExperience show student details with reviews, college experience posts, and future account features.
+</p>
+</div>
+
+</div>
+
+</div>
+
+<script type="module">
+
+import {
+auth,
+db,
+onAuthStateChanged,
+signOut,
+doc,
+getDoc,
+setDoc,
+serverTimestamp
+}
+from "./firebase.js";
+
+const profileName = document.getElementById("profileName");
+const profileEmail = document.getElementById("profileEmail");
+const verifiedBadge = document.getElementById("verifiedBadge");
+
+const profileForm = document.getElementById("profileForm");
+const saveBtn = document.getElementById("saveBtn");
+const logoutBtn = document.getElementById("logoutBtn");
+const statusMsg = document.getElementById("statusMsg");
+
+const fullName = document.getElementById("fullName");
+const collegeName = document.getElementById("collegeName");
+const courseName = document.getElementById("courseName");
+const studentYear = document.getElementById("studentYear");
+const cityName = document.getElementById("cityName");
+const studentType = document.getElementById("studentType");
+const bio = document.getElementById("bio");
+
+let currentUser = null;
+
+onAuthStateChanged(auth, async function(user){
+
+if(!user){
+alert("Please login first");
+window.location.href = "login.html";
+return;
+}
+
+currentUser = user;
+
+profileName.innerText = user.displayName || "Student User";
+profileEmail.innerText = user.email || "No email found";
+fullName.value = user.displayName || "";
+
+await loadUserProfile();
+
+});
+
+async function loadUserProfile(){
+
+try{
+
+const userRef = doc(db,"users",currentUser.uid);
+const userSnap = await getDoc(userRef);
+
+if(userSnap.exists()){
+
+const data = userSnap.data();
+
+fullName.value = data.name || currentUser.displayName || "";
+collegeName.value = data.college || "";
+courseName.value = data.course || "";
+studentYear.value = data.year || "";
+cityName.value = data.city || "";
+studentType.value = data.studentType || "";
+bio.value = data.bio || "";
+
+profileName.innerText = data.name || currentUser.displayName || "Student User";
+
+if(data.verified){
+verifiedBadge.innerText = "✅ Verified Student";
+}
+else{
+verifiedBadge.innerText = "Student Profile";
+}
+
+}
+else{
+
+profileName.innerText = currentUser.displayName || "Student User";
+verifiedBadge.innerText = "New Student Profile";
+
+}
+
+}
+catch(error){
+
+console.log(error);
+statusMsg.innerText = "Error loading profile.";
+
+}
+
+}
+
+profileForm.addEventListener("submit", async function(e){
+
+e.preventDefault();
+
+if(!currentUser){
+return;
+}
+
+saveBtn.innerText = "Saving...";
+saveBtn.disabled = true;
+statusMsg.innerText = "";
+
+try{
+
+const nameValue = fullName.value.trim();
+
+await setDoc(doc(db,"users",currentUser.uid),{
+uid: currentUser.uid,
+name: nameValue,
+email: currentUser.email,
+college: collegeName.value.trim(),
+course: courseName.value.trim(),
+year: studentYear.value.trim(),
+city: cityName.value.trim(),
+studentType: studentType.value.trim(),
+bio: bio.value.trim(),
+verified: false,
+updatedAt: serverTimestamp()
+},{merge:true});
+
+profileName.innerText = nameValue || "Student User";
+
+statusMsg.innerText = "Profile saved successfully! ✅";
+
+}
+catch(error){
+
+console.log(error);
+statusMsg.innerText = "Error saving profile. Check Firestore rules.";
+
+}
+
+saveBtn.innerText = "Save Profile";
+saveBtn.disabled = false;
+
+});
+
+logoutBtn.addEventListener("click", async function(){
+
+await signOut(auth);
+
+window.location.href = "index.html";
+
+});
+
+</script>
+
+</body>
+</html>

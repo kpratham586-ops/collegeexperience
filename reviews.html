@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Reviews | CollegeExperience</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+min-height:100vh;
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+/* PREMIUM BACKGROUND */
+
+.animated-bg{
+position:fixed;
+inset:0;
+overflow:hidden;
+z-index:-20;
+background:
+radial-gradient(circle at top left,rgba(56,189,248,0.18),transparent 30%),
+radial-gradient(circle at top right,rgba(168,85,247,0.18),transparent 32%),
+radial-gradient(circle at bottom center,rgba(99,102,241,0.15),transparent 30%),
+#050816;
+}
+
+.glow{
+position:absolute;
+width:430px;
+height:430px;
+border-radius:50%;
+filter:blur(95px);
+opacity:0.45;
+animation:floatGlow 14s infinite alternate ease-in-out;
+}
+
+.glow1{
+background:#38bdf8;
+top:-10%;
+left:-5%;
+}
+
+.glow2{
+background:#a855f7;
+top:10%;
+right:-10%;
+animation-delay:2s;
+}
+
+.glow3{
+background:#6366f1;
+bottom:-15%;
+left:35%;
+animation-delay:4s;
+}
+
+.mouse-light{
+position:fixed;
+width:450px;
+height:450px;
+border-radius:50%;
+background:radial-gradient(circle,rgba(125,211,252,0.10),transparent 65%);
+pointer-events:none;
+transform:translate(-50%,-50%);
+z-index:-5;
+}
+
+/* LOADER */
+
+.loader{
+position:fixed;
+inset:0;
+background:#020617;
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:99999;
+transition:0.8s ease;
+}
+
+.loader.hide{
+opacity:0;
+visibility:hidden;
+}
+
+.loader-ring{
+width:85px;
+height:85px;
+border-radius:50%;
+border:4px solid rgba(255,255,255,0.12);
+border-top-color:#38bdf8;
+animation:spin 1s linear infinite;
+}
+
+/* NAVBAR */
+
+.navbar{
+width:92%;
+max-width:1200px;
+padding:18px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+z-index:1000;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,0.14);
+border-radius:24px;
+box-shadow:0 20px 70px rgba(0,0,0,0.35);
+}
+
+.logo{
+font-size:24px;
+font-weight:900;
+background:linear-gradient(135deg,#ffffff,#7dd3fc,#a78bfa,#f0abfc);
+background-size:300% 300%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:gradientMove 5s ease infinite;
+}
+
+.logo span{
+color:#4da3ff;
+}
+
+.nav-links{
+display:flex;
+gap:18px;
+align-items:center;
+}
+
+.nav-links a{
+text-decoration:none;
+color:rgba(255,255,255,0.82);
+font-size:15px;
+font-weight:700;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+color:white;
+transform:translateY(-2px);
+}
+
+/* HEADER */
+
+.header{
+padding:155px 7% 75px;
+text-align:center;
+background:transparent;
+position:relative;
+overflow:hidden;
+}
+
+.header::before{
+content:"";
+position:absolute;
+inset:0;
+background:
+linear-gradient(to bottom,rgba(5,8,22,0.55),rgba(5,8,22,0.96)),
+radial-gradient(circle at top left,rgba(56,189,248,0.25),transparent 35%),
+radial-gradient(circle at top right,rgba(168,85,247,0.25),transparent 35%);
+z-index:-1;
+}
+
+.header h1{
+font-size:68px;
+font-weight:900;
+letter-spacing:-3px;
+line-height:1.05;
+margin-bottom:18px;
+}
+
+.header h1 span{
+background:linear-gradient(
+135deg,
+#38bdf8,
+#a855f7,
+#f0abfc,
+#38bdf8
+);
+background-size:300% 300%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:gradientMove 5s ease infinite;
+}
+
+.header p{
+font-size:20px;
+line-height:1.8;
+color:rgba(255,255,255,0.72);
+}
+
+/* STATS */
+
+.stats-box{
+max-width:1080px;
+margin:-40px auto 35px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:22px;
+padding:0 20px;
+position:relative;
+z-index:5;
+}
+
+.stat-card{
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.12);
+backdrop-filter:blur(20px);
+box-shadow:0 25px 80px rgba(0,0,0,0.35);
+color:white;
+padding:28px;
+border-radius:26px;
+text-align:center;
+transition:0.4s;
+}
+
+.stat-card:hover{
+transform:translateY(-10px);
+border-color:rgba(125,211,252,0.45);
+}
+
+.stat-card h2{
+font-size:34px;
+font-weight:900;
+background:linear-gradient(135deg,#38bdf8,#a78bfa);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.stat-card p{
+color:rgba(255,255,255,0.7);
+font-size:14px;
+margin-top:6px;
+font-weight:700;
+}
+
+/* FILTER */
+
+.filter-section{
+max-width:1120px;
+margin:38px auto 10px;
+padding:0 20px;
+}
+
+.filter-box{
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.12);
+backdrop-filter:blur(20px);
+padding:26px;
+border-radius:26px;
+box-shadow:0 25px 80px rgba(0,0,0,0.30);
+display:grid;
+grid-template-columns:2fr 1fr 1fr;
+gap:18px;
+}
+
+.filter-box input,
+.filter-box select{
+width:100%;
+padding:15px 16px;
+border:none;
+outline:none;
+border-radius:16px;
+font-size:14px;
+background:rgba(255,255,255,0.94);
+color:#111827;
+transition:0.3s;
+}
+
+.filter-box input:hover,
+.filter-box select:hover{
+transform:translateY(-2px);
+}
+
+.filter-box input:focus,
+.filter-box select:focus{
+box-shadow:0 0 0 4px rgba(56,189,248,0.30);
+}
+
+/* REVIEW GRID */
+
+.review-container{
+max-width:1180px;
+margin:38px auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(330px,1fr));
+gap:30px;
+padding:20px;
+}
+
+.review-card{
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.12);
+backdrop-filter:blur(20px);
+box-shadow:0 25px 80px rgba(0,0,0,0.35);
+padding:30px;
+border-radius:28px;
+position:relative;
+overflow:hidden;
+transition:0.4s;
+color:white;
+}
+
+.review-card:hover{
+transform:translateY(-12px);
+box-shadow:0 38px 110px rgba(0,0,0,0.50);
+border-color:rgba(125,211,252,0.42);
+}
+
+.review-card::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:5px;
+background:linear-gradient(90deg,#38bdf8,#6366f1,#a855f7,#f0abfc);
+}
+
+.review-card h3{
+font-size:23px;
+margin-bottom:12px;
+color:white;
+}
+
+.review-card p{
+color:rgba(255,255,255,0.76);
+font-size:14px;
+line-height:1.75;
+margin:8px 0;
+}
+
+.review-type{
+display:inline-block;
+padding:8px 14px;
+border-radius:25px;
+background:rgba(56,189,248,0.12);
+color:#93c5fd;
+font-size:13px;
+font-weight:800;
+border:1px solid rgba(56,189,248,0.28);
+}
+
+.date{
+font-size:13px;
+color:rgba(255,255,255,0.58);
+font-weight:700;
+}
+
+.student-box{
+margin-top:16px;
+padding:16px;
+border-radius:20px;
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.12);
+}
+
+.rating{
+display:inline-block;
+margin:15px 0;
+padding:9px 15px;
+border-radius:25px;
+background:rgba(245,158,11,0.14);
+color:#fbbf24;
+font-weight:800;
+border:1px solid rgba(251,191,36,0.24);
+}
+
+.review-text{
+margin-top:18px;
+padding-top:18px;
+border-top:1px solid rgba(255,255,255,0.12);
+}
+
+.verified-badge{
+display:inline-block;
+background:rgba(34,197,94,0.16);
+color:#86efac;
+padding:7px 13px;
+border-radius:20px;
+font-size:12px;
+font-weight:900;
+border:1px solid rgba(34,197,94,0.30);
+}
+
+.action-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:22px;
+padding-top:17px;
+border-top:1px solid rgba(255,255,255,0.12);
+flex-wrap:wrap;
+gap:12px;
+}
+
+.action-buttons{
+display:flex;
+gap:12px;
+}
+
+.likeBtn,
+.dislikeBtn{
+padding:11px 18px;
+border:none;
+border-radius:15px;
+cursor:pointer;
+font-weight:900;
+transition:0.3s;
+}
+
+.likeBtn{
+background:rgba(59,130,246,0.15);
+color:#93c5fd;
+border:1px solid rgba(59,130,246,0.26);
+}
+
+.dislikeBtn{
+background:rgba(239,68,68,0.15);
+color:#fca5a5;
+border:1px solid rgba(239,68,68,0.26);
+}
+
+.likeBtn:hover,
+.dislikeBtn:hover{
+transform:translateY(-3px) scale(1.05);
+}
+
+/* NO REVIEW */
+
+.no-review{
+grid-column:1/-1;
+text-align:center;
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.12);
+backdrop-filter:blur(20px);
+padding:52px 25px;
+border-radius:28px;
+box-shadow:0 25px 80px rgba(0,0,0,0.35);
+}
+
+.no-review h2{
+font-size:32px;
+color:white;
+margin-bottom:10px;
+}
+
+.no-review p{
+color:rgba(255,255,255,0.7);
+margin-bottom:25px;
+line-height:1.7;
+}
+
+.no-review a{
+display:inline-block;
+padding:14px 28px;
+border-radius:30px;
+background:linear-gradient(135deg,#38bdf8,#6366f1,#a855f7);
+color:white;
+text-decoration:none;
+font-weight:800;
+box-shadow:0 18px 45px rgba(99,102,241,0.45);
+transition:0.3s;
+}
+
+.no-review a:hover{
+transform:translateY(-4px);
+}
+
+/* GUIDE */
+
+.guide-section{
+max-width:1120px;
+margin:45px auto;
+padding:20px;
+}
+
+.guide-box{
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.12);
+backdrop-filter:blur(20px);
+color:white;
+padding:38px;
+border-radius:30px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:26px;
+box-shadow:0 25px 80px rgba(0,0,0,0.35);
+}
+
+.guide-card{
+transition:0.35s;
+}
+
+.guide-card:hover{
+transform:translateY(-6px);
+}
+
+.guide-card h3{
+font-size:21px;
+margin-bottom:10px;
+color:#7dd3fc;
+}
+
+.guide-card p{
+font-size:14px;
+line-height:1.75;
+color:rgba(255,255,255,0.68);
+}
+
+/* FOOTER */
+
+.footer{
+text-align:center;
+padding:38px 7%;
+margin-top:70px;
+background:#020617;
+color:rgba(255,255,255,0.65);
+border-top:1px solid rgba(255,255,255,0.1);
+}
+
+.footer p{
+margin:7px;
+font-size:14px;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar{
+width:10px;
+}
+
+::-webkit-scrollbar-track{
+background:#020617;
+}
+
+::-webkit-scrollbar-thumb{
+background:linear-gradient(#38bdf8,#a855f7);
+border-radius:50px;
+}
+
+/* ANIMATIONS */
+
+@keyframes gradientMove{
+0%{
+background-position:0% 50%;
+}
+50%{
+background-position:100% 50%;
+}
+100%{
+background-position:0% 50%;
+}
+}
+
+@keyframes floatGlow{
+from{
+transform:translate(0,0) scale(1);
+}
+to{
+transform:translate(80px,60px) scale(1.15);
+}
+}
+
+@keyframes spin{
+to{
+transform:rotate(360deg);
+}
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.navbar{
+top:12px;
+width:94%;
+padding:16px;
+flex-direction:column;
+gap:13px;
+}
+
+.logo{
+font-size:21px;
+}
+
+.nav-links{
+flex-wrap:wrap;
+justify-content:center;
+gap:12px;
+}
+
+.nav-links a{
+font-size:13px;
+}
+
+.header{
+padding:150px 5% 55px;
+}
+
+.header h1{
+font-size:42px;
+letter-spacing:-1px;
+}
+
+.header p{
+font-size:16px;
+}
+
+.filter-box{
+grid-template-columns:1fr;
+}
+
+.review-container{
+grid-template-columns:1fr;
+}
+
+.action-row{
+align-items:flex-start;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="loader" id="loader">
+<div class="loader-ring"></div>
+</div>
+
+<div class="animated-bg">
+
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+<div class="glow glow3"></div>
+
+</div>
+
+<div class="mouse-light" id="mouseLight"></div>
+
+<div class="navbar">
+
+<div class="logo">CollegeExperience</div>
+
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="colleges.html">Colleges</a>
+<a href="review.html">Write Review</a>
+<a href="profile.html">Profile</a>
+</div>
+
+</div>
+
+<section class="header">
+
+<h1 id="collegeTitle">Student <span>Reviews</span></h1>
+
+<p id="ratingInfo">
+Read honest experiences shared by real students.
+</p>
+
+</section>
+
+<div class="stats-box">
+
+<div class="stat-card">
+<h2 id="totalReviews">0</h2>
+<p>Total Reviews</p>
+</div>
+
+<div class="stat-card">
+<h2 id="avgRating">0.0</h2>
+<p>Average Rating</p>
+</div>
+
+<div class="stat-card">
+<h2 id="collegeCount">0</h2>
+<p>Colleges Reviewed</p>
+</div>
+
+</div>
+
+<section class="filter-section">
+
+<div class="filter-box">
+
+<input type="text" id="searchInput" placeholder="Search by college, student name, course...">
+
+<select id="ratingFilter">
+<option value="">All Ratings</option>
+<option value="5">5 Star</option>
+<option value="4">4 Star</option>
+<option value="3">3 Star</option>
+<option value="2">2 Star</option>
+<option value="1">1 Star</option>
+</select>
+
+<select id="typeFilter">
+<option value="">All Review Types</option>
+<option value="Verified Profile">Verified Profile</option>
+<option value="Anonymous">Anonymous</option>
+</select>
+
+</div>
+
+</section>
+
+<div class="review-container" id="reviewContainer"></div>
+
+<section class="guide-section">
+
+<div class="guide-box">
+
+<div class="guide-card">
+<h3>Real Experiences</h3>
+<p>Reviews are written by students to explain the reality of college life, academics, hostel, placements and campus culture.</p>
+</div>
+
+<div class="guide-card">
+<h3>Better Decisions</h3>
+<p>Students can compare colleges using honest reviews instead of only seeing marketing, ads and placement posters.</p>
+</div>
+
+<div class="guide-card">
+<h3>Student Powered</h3>
+<p>The platform becomes stronger when real students share both positive and negative experiences honestly.</p>
+</div>
+
+</div>
+
+</section>
+
+<footer class="footer">
+<p>© 2026 CollegeExperience.com</p>
+<p>Real reviews. Real students. Better college decisions.</p>
+</footer>
+
+<script type="module">
+
+import {
+db,
+collection,
+getDocs,
+doc,
+updateDoc,
+increment
+}
+from "./firebase.js";
+
+const params = new URLSearchParams(window.location.search);
+const collegeName = params.get("college");
+
+const reviewContainer = document.getElementById("reviewContainer");
+const searchInput = document.getElementById("searchInput");
+const ratingFilter = document.getElementById("ratingFilter");
+const typeFilter = document.getElementById("typeFilter");
+const loader = document.getElementById("loader");
+const mouseLight = document.getElementById("mouseLight");
+
+let allReviews = [];
+
+/* PAGE LOADER */
+
+window.addEventListener("load", function(){
+
+setTimeout(function(){
+loader.classList.add("hide");
+},700);
+
+});
+
+/* MOUSE LIGHT */
+
+document.addEventListener("mousemove", function(e){
+
+mouseLight.style.left = e.clientX + "px";
+mouseLight.style.top = e.clientY + "px";
+
+});
+
+if(collegeName){
+
+document.getElementById("collegeTitle").innerHTML =
+collegeName + " <span>Reviews</span>";
+
+}
+
+function getStars(rating){
+
+let stars = "";
+let ratingNumber = Number(rating || 0);
+
+for(let i = 1; i <= 5; i++){
+
+if(i <= ratingNumber){
+stars += "⭐";
+}
+
+}
+
+return stars || "No Rating";
+
+}
+
+function formatDate(review){
+
+if(review.date){
+return review.date;
+}
+
+if(review.createdAt && review.createdAt.toDate){
+
+const date = review.createdAt.toDate();
+
+return date.toLocaleDateString("en-IN",{
+day:"numeric",
+month:"short",
+year:"numeric"
+});
+
+}
+
+return "Today";
+
+}
+
+function updateStats(reviews){
+
+if(reviews.length === 0){
+
+document.getElementById("totalReviews").innerText = "0";
+document.getElementById("avgRating").innerText = "0.0";
+document.getElementById("collegeCount").innerText = "0";
+document.getElementById("ratingInfo").innerText =
+"Read honest experiences shared by real students.";
+
+return;
+
+}
+
+let totalRating = 0;
+
+reviews.forEach(function(review){
+
+totalRating += Number(review.rating || 0);
+
+});
+
+let avg = (totalRating / reviews.length).toFixed(1);
+
+let colleges = new Set(
+reviews.map(function(review){
+return review.college || "Unknown College";
+})
+);
+
+document.getElementById("totalReviews").innerText = reviews.length;
+document.getElementById("avgRating").innerText = avg;
+document.getElementById("collegeCount").innerText = colleges.size;
+
+document.getElementById("ratingInfo").innerHTML =
+"⭐ Average Rating: <b>" + avg + "/5</b> from " + reviews.length + " student reviews";
+
+}
+
+function showNoReview(){
+
+reviewContainer.innerHTML = `
+<div class="no-review">
+<h2>No Reviews Found</h2>
+<p>No review is available for this search or college yet.</p>
+<a href="review.html${collegeName ? "?college=" + encodeURIComponent(collegeName) : ""}">
+Share First Review
+</a>
+</div>
+`;
+
+}
+
+function renderReviews(){
+
+let filteredReviews = [...allReviews];
+
+if(collegeName){
+
+filteredReviews = filteredReviews.filter(function(review){
+
+return review.college &&
+review.college.toLowerCase() === collegeName.toLowerCase();
+
+});
+
+}
+
+let searchText = "";
+
+if(searchInput){
+searchText = searchInput.value.toLowerCase();
+}
+
+if(searchText){
+
+filteredReviews = filteredReviews.filter(function(review){
+
+return (
+(review.college || "").toLowerCase().includes(searchText) ||
+(review.name || "").toLowerCase().includes(searchText) ||
+(review.course || "").toLowerCase().includes(searchText) ||
+(review.year || "").toLowerCase().includes(searchText) ||
+(review.overall || "").toLowerCase().includes(searchText)
+);
+
+});
+
+}
+
+if(ratingFilter && ratingFilter.value){
+
+filteredReviews = filteredReviews.filter(function(review){
+return String(review.rating) === String(ratingFilter.value);
+});
+
+}
+
+if(typeFilter && typeFilter.value){
+
+filteredReviews = filteredReviews.filter(function(review){
+return review.type === typeFilter.value;
+});
+
+}
+
+updateStats(filteredReviews);
+
+reviewContainer.innerHTML = "";
+
+if(filteredReviews.length === 0){
+
+showNoReview();
+
+return;
+
+}
+
+filteredReviews.reverse().forEach(function(review){
+
+const card = document.createElement("div");
+
+card.className = "review-card";
+
+const reviewId = review.reviewId || review.id || "";
+
+const reviewDate = formatDate(review);
+
+let verifiedHTML = "";
+
+if(review.verified){
+
+verifiedHTML = `<span class="verified-badge">✅ Verified</span>`;
+
+}
+
+let studentName = review.name || "Anonymous Student";
+
+if(review.type === "Anonymous"){
+
+studentName = "Anonymous Student";
+
+}
+
+card.innerHTML = `
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px;
+gap:10px;
+flex-wrap:wrap;
+">
+
+<div class="review-type">
+${review.type || "Student Review"}
+</div>
+
+<div class="date">
+${reviewDate}
+</div>
+
+</div>
+
+<h3 style="
+display:flex;
+align-items:center;
+gap:10px;
+flex-wrap:wrap;
+">
+${review.college || "College Name"}
+${verifiedHTML}
+</h3>
+
+<div class="student-box">
+
+<p>
+<b>👤 Student:</b>
+${studentName}
+</p>
+
+<p>
+<b>📘 Course:</b>
+${review.course || "Not Mentioned"}
+</p>
+
+<p>
+<b>🎓 Year:</b>
+${review.year || "Not Mentioned"}
+</p>
+
+</div>
+
+<div class="rating">
+${getStars(review.rating)}
+&nbsp; Rating: ${review.rating || "0"}/5
+</div>
+
+<div class="review-text">
+
+<p><b>💼 Placement Experience:</b><br>
+${review.placement || "Not Mentioned"}
+</p>
+
+<p><b>🏠 Hostel Life:</b><br>
+${review.hostel || "Not Mentioned"}
+</p>
+
+<p><b>📚 Faculty & Academics:</b><br>
+${review.faculty || "Not Mentioned"}
+</p>
+
+<p><b>🎉 Campus Life:</b><br>
+${review.campus || "Not Mentioned"}
+</p>
+
+<p><b>📝 Overall Experience:</b><br>
+${review.overall || "Not Mentioned"}
+</p>
+
+</div>
+
+<div class="action-row">
+
+<div class="action-buttons">
+
+<button class="likeBtn" data-id="${reviewId}">
+👍 ${review.likes || 0}
+</button>
+
+<button class="dislikeBtn" data-id="${reviewId}">
+👎 ${review.dislikes || 0}
+</button>
+
+</div>
+
+<div style="
+font-size:13px;
+color:rgba(255,255,255,0.55);
+font-weight:700;
+">
+CollegeExperience Review
+</div>
+
+</div>
+
+`;
+
+reviewContainer.appendChild(card);
+
+});
+
+}
+
+async function loadReviews(){
+
+try{
+
+reviewContainer.innerHTML = `
+<div class="no-review">
+<h2>Loading Reviews...</h2>
+<p>Please wait while we fetch reviews from Firebase.</p>
+</div>
+`;
+
+const querySnapshot = await getDocs(collection(db, "reviews"));
+
+allReviews = [];
+
+querySnapshot.forEach(function(document){
+
+let data = document.data();
+
+data.id = document.id;
+
+if(!data.reviewId){
+
+data.reviewId = document.id;
+
+}
+
+allReviews.push(data);
+
+});
+
+renderReviews();
+
+}
+catch(error){
+
+console.log("Firebase Error:", error);
+
+reviewContainer.innerHTML = `
+<div class="no-review">
+<h2>Unable to Load Reviews</h2>
+<p>Please check Firebase connection, rules, and internet.</p>
+<a href="review.html">Write Review</a>
+</div>
+`;
+
+}
+
+}
+
+document.addEventListener("click", async function(e){
+
+if(e.target.classList.contains("likeBtn")){
+
+const reviewId = e.target.dataset.id;
+
+if(!reviewId){
+
+alert("This old review has no reviewId. Submit a new review after updating review.html.");
+
+return;
+
+}
+
+try{
+
+e.target.disabled = true;
+
+const reviewRef = doc(db,"reviews",reviewId);
+
+await updateDoc(reviewRef,{
+likes: increment(1)
+});
+
+await loadReviews();
+
+}
+catch(error){
+
+console.log(error);
+
+alert("Like failed. Check firebase.js exports and Firestore rules.");
+
+}
+
+}
+
+if(e.target.classList.contains("dislikeBtn")){
+
+const reviewId = e.target.dataset.id;
+
+if(!reviewId){
+
+alert("This old review has no reviewId. Submit a new review after updating review.html.");
+
+return;
+
+}
+
+try{
+
+e.target.disabled = true;
+
+const reviewRef = doc(db,"reviews",reviewId);
+
+await updateDoc(reviewRef,{
+dislikes: increment(1)
+});
+
+await loadReviews();
+
+}
+catch(error){
+
+console.log(error);
+
+alert("Dislike failed. Check firebase.js exports and Firestore rules.");
+
+}
+
+}
+
+});
+
+if(searchInput){
+
+searchInput.addEventListener("input", renderReviews);
+
+}
+
+if(ratingFilter){
+
+ratingFilter.addEventListener("change", renderReviews);
+
+}
+
+if(typeFilter){
+
+typeFilter.addEventListener("change", renderReviews);
+
+}
+
+loadReviews();
+
+</script>
+
+</body>
+</html>

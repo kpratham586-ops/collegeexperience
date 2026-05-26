@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | CollegeExperience</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+min-height:100vh;
+background:#050816;
+display:flex;
+color:white;
+overflow:hidden;
+}
+
+.left{
+width:52%;
+position:relative;
+background-image:url("college-login.jpg");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:60px;
+}
+
+.left::before{
+content:"";
+position:absolute;
+inset:0;
+background:
+linear-gradient(to right,rgba(5,8,22,0.9),rgba(5,8,22,0.45)),
+radial-gradient(circle at top left,rgba(56,189,248,0.35),transparent 35%),
+radial-gradient(circle at bottom right,rgba(168,85,247,0.35),transparent 35%);
+}
+
+.logo{
+position:absolute;
+top:35px;
+left:45px;
+font-size:25px;
+font-weight:900;
+background:linear-gradient(135deg,#fff,#7dd3fc,#a78bfa);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+z-index:3;
+}
+
+.left-content{
+position:relative;
+max-width:620px;
+animation:fadeUp 1s ease;
+}
+
+.badge{
+display:inline-block;
+padding:10px 18px;
+border-radius:50px;
+background:rgba(255,255,255,0.1);
+border:1px solid rgba(255,255,255,0.18);
+backdrop-filter:blur(14px);
+font-size:14px;
+font-weight:700;
+color:#bae6fd;
+margin-bottom:24px;
+}
+
+.left-content h1{
+font-size:58px;
+line-height:1.05;
+font-weight:900;
+letter-spacing:-2px;
+margin-bottom:22px;
+}
+
+.left-content h1 span{
+background:linear-gradient(135deg,#38bdf8,#a78bfa,#f0abfc);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.left-content p{
+font-size:18px;
+line-height:1.8;
+color:rgba(255,255,255,0.78);
+max-width:540px;
+}
+
+.features{
+margin-top:35px;
+display:grid;
+gap:16px;
+}
+
+.feature{
+padding:16px 18px;
+border-radius:18px;
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.14);
+backdrop-filter:blur(14px);
+font-size:15px;
+color:rgba(255,255,255,0.82);
+}
+
+.right{
+width:48%;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px;
+background:
+radial-gradient(circle at top right,rgba(99,102,241,0.25),transparent 30%),
+radial-gradient(circle at bottom left,rgba(56,189,248,0.18),transparent 35%),
+#050816;
+}
+
+.login-box{
+width:100%;
+max-width:440px;
+padding:42px;
+border-radius:32px;
+background:rgba(255,255,255,0.09);
+border:1px solid rgba(255,255,255,0.16);
+backdrop-filter:blur(22px);
+box-shadow:0 30px 90px rgba(0,0,0,0.45);
+animation:slideUp 1s ease;
+}
+
+.login-box h2{
+font-size:34px;
+font-weight:900;
+margin-bottom:10px;
+}
+
+.subtitle{
+color:rgba(255,255,255,0.62);
+font-size:15px;
+line-height:1.6;
+margin-bottom:30px;
+}
+
+.input-group{
+margin-bottom:18px;
+}
+
+.input-group label{
+font-size:14px;
+font-weight:700;
+color:rgba(255,255,255,0.78);
+}
+
+.input-group input{
+width:100%;
+padding:15px 16px;
+margin-top:8px;
+border:none;
+outline:none;
+border-radius:16px;
+font-size:15px;
+color:white;
+background:rgba(255,255,255,0.1);
+border:1px solid rgba(255,255,255,0.14);
+transition:0.3s;
+}
+
+.input-group input::placeholder{
+color:rgba(255,255,255,0.38);
+}
+
+.input-group input:focus{
+border-color:#38bdf8;
+box-shadow:0 0 0 4px rgba(56,189,248,0.14);
+}
+
+.password-wrap{
+position:relative;
+}
+
+.toggle-pass{
+position:absolute;
+right:14px;
+top:48px;
+cursor:pointer;
+font-size:13px;
+color:#7dd3fc;
+font-weight:800;
+}
+
+.options{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin:8px 0 24px;
+font-size:13px;
+color:rgba(255,255,255,0.62);
+}
+
+.options label{
+display:flex;
+align-items:center;
+gap:7px;
+cursor:pointer;
+}
+
+.options a{
+color:#7dd3fc;
+text-decoration:none;
+font-weight:700;
+cursor:pointer;
+}
+
+.login-btn{
+width:100%;
+padding:15px;
+border:none;
+border-radius:18px;
+background:linear-gradient(135deg,#38bdf8,#6366f1,#a855f7);
+color:white;
+font-size:16px;
+font-weight:900;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 18px 45px rgba(99,102,241,0.42);
+}
+
+.login-btn:hover{
+transform:translateY(-3px);
+box-shadow:0 22px 60px rgba(99,102,241,0.6);
+}
+
+.login-btn:disabled{
+opacity:0.7;
+cursor:not-allowed;
+transform:none;
+}
+
+.divider{
+display:flex;
+align-items:center;
+margin:26px 0;
+}
+
+.divider::before,
+.divider::after{
+content:"";
+flex:1;
+height:1px;
+background:rgba(255,255,255,0.16);
+}
+
+.divider span{
+margin:0 14px;
+font-size:13px;
+font-weight:700;
+color:rgba(255,255,255,0.42);
+}
+
+.google-btn{
+width:100%;
+padding:14px;
+border-radius:18px;
+background:rgba(255,255,255,0.92);
+color:#111827;
+border:none;
+font-size:15px;
+font-weight:800;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+transition:0.3s;
+}
+
+.google-btn img{
+width:22px;
+height:22px;
+}
+
+.google-btn:hover{
+transform:translateY(-3px);
+background:white;
+}
+
+.message{
+display:none;
+padding:13px 15px;
+border-radius:14px;
+font-size:14px;
+font-weight:700;
+margin-bottom:18px;
+line-height:1.5;
+}
+
+.message.success{
+display:block;
+background:rgba(34,197,94,0.16);
+border:1px solid rgba(34,197,94,0.35);
+color:#86efac;
+}
+
+.message.error{
+display:block;
+background:rgba(239,68,68,0.16);
+border:1px solid rgba(239,68,68,0.35);
+color:#fecaca;
+}
+
+.signup-link,
+.back-home{
+margin-top:22px;
+text-align:center;
+font-size:14px;
+color:rgba(255,255,255,0.62);
+}
+
+.signup-link a,
+.back-home a{
+color:#7dd3fc;
+text-decoration:none;
+font-weight:800;
+}
+
+.back-home{
+margin-top:12px;
+}
+
+@keyframes slideUp{
+from{transform:translateY(40px);opacity:0;}
+to{transform:translateY(0);opacity:1;}
+}
+
+@keyframes fadeUp{
+from{transform:translateY(35px);opacity:0;}
+to{transform:translateY(0);opacity:1;}
+}
+
+@media(max-width:900px){
+body{
+overflow:auto;
+}
+
+.left{
+display:none;
+}
+
+.right{
+width:100%;
+min-height:100vh;
+padding:24px;
+}
+
+.login-box{
+padding:32px 24px;
+border-radius:28px;
+}
+
+.login-box h2{
+font-size:30px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="left">
+<div class="logo">CollegeExperience</div>
+
+<div class="left-content">
+<div class="badge">Real students. Real reviews. Real decisions.</div>
+
+<h1>
+Welcome Back to the <span>Reality Side</span> of College
+</h1>
+
+<p>
+Login to explore honest college experiences, hostel reality, academic pressure,
+placements, campus culture, and real student opinions.
+</p>
+
+<div class="features">
+<div class="feature">✓ Discover colleges beyond rankings and advertisements</div>
+<div class="feature">✓ Read real student experiences before choosing</div>
+<div class="feature">✓ Help future students with your own journey</div>
+</div>
+</div>
+</div>
+
+<div class="right">
+<div class="login-box">
+
+<h2>Login</h2>
+
+<p class="subtitle">
+Continue your journey with CollegeExperience and explore real college stories.
+</p>
+
+<div id="messageBox" class="message"></div>
+
+<form id="loginForm">
+
+<div class="input-group">
+<label>Email Address</label>
+<input type="email" id="email" placeholder="Enter your email" required>
+</div>
+
+<div class="input-group password-wrap">
+<label>Password</label>
+<input type="password" id="password" placeholder="Enter your password" required>
+<span class="toggle-pass" id="togglePassword">Show</span>
+</div>
+
+<div class="options">
+<label>
+<input type="checkbox" id="rememberMe">
+Remember me
+</label>
+
+<a id="forgotPassword">Forgot password?</a>
+</div>
+
+<button type="submit" class="login-btn" id="loginBtn">Login to Account</button>
+
+<div class="divider">
+<span>OR</span>
+</div>
+
+<button type="button" class="google-btn" id="googleBtn">
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google">
+Continue with Google
+</button>
+
+</form>
+
+<div class="signup-link">
+Don't have an account? <a href="signup.html">Create account</a>
+</div>
+
+<div class="back-home">
+<a href="index.html">← Back to Home</a>
+</div>
+
+</div>
+</div>
+
+<script type="module">
+import { auth } from "./firebase.js";
+
+import {
+signInWithEmailAndPassword,
+GoogleAuthProvider,
+signInWithPopup,
+sendPasswordResetEmail,
+setPersistence,
+browserLocalPersistence,
+browserSessionPersistence
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const loginForm = document.getElementById("loginForm");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const rememberMe = document.getElementById("rememberMe");
+const loginBtn = document.getElementById("loginBtn");
+const googleBtn = document.getElementById("googleBtn");
+const forgotPassword = document.getElementById("forgotPassword");
+const messageBox = document.getElementById("messageBox");
+const togglePassword = document.getElementById("togglePassword");
+
+function showMessage(message, type){
+messageBox.textContent = message;
+messageBox.className = "message " + type;
+}
+
+function clearMessage(){
+messageBox.textContent = "";
+messageBox.className = "message";
+}
+
+function getErrorMessage(error){
+if(error.code === "auth/invalid-email"){
+return "Please enter a valid email address.";
+}
+if(error.code === "auth/user-not-found"){
+return "No account found with this email. Please create an account first.";
+}
+if(error.code === "auth/wrong-password"){
+return "Incorrect password. Please try again.";
+}
+if(error.code === "auth/invalid-credential"){
+return "Invalid email or password. Please check your details.";
+}
+if(error.code === "auth/too-many-requests"){
+return "Too many failed attempts. Please try again later.";
+}
+if(error.code === "auth/network-request-failed"){
+return "Internet connection problem. Please check your network.";
+}
+if(error.code === "auth/popup-closed-by-user"){
+return "Google login was closed before completion.";
+}
+return "Something went wrong. Please try again.";
+}
+
+togglePassword.addEventListener("click", function(){
+if(passwordInput.type === "password"){
+passwordInput.type = "text";
+togglePassword.textContent = "Hide";
+}else{
+passwordInput.type = "password";
+togglePassword.textContent = "Show";
+}
+});
+
+loginForm.addEventListener("submit", async function(e){
+e.preventDefault();
+clearMessage();
+
+const email = emailInput.value.trim();
+const password = passwordInput.value.trim();
+
+if(email === "" || password === ""){
+showMessage("Please fill all fields.", "error");
+return;
+}
+
+try{
+loginBtn.disabled = true;
+loginBtn.textContent = "Logging in...";
+
+const persistence = rememberMe.checked ? browserLocalPersistence : browserSessionPersistence;
+await setPersistence(auth, persistence);
+
+await signInWithEmailAndPassword(auth, email, password);
+
+showMessage("Login successful! Redirecting...", "success");
+
+setTimeout(function(){
+window.location.href = "index.html";
+}, 1200);
+
+}catch(error){
+showMessage(getErrorMessage(error), "error");
+console.error(error);
+}finally{
+loginBtn.disabled = false;
+loginBtn.textContent = "Login to Account";
+}
+});
+
+googleBtn.addEventListener("click", async function(){
+clearMessage();
+
+try{
+googleBtn.disabled = true;
+googleBtn.textContent = "Connecting with Google...";
+
+const provider = new GoogleAuthProvider();
+await signInWithPopup(auth, provider);
+
+showMessage("Google login successful! Redirecting...", "success");
+
+setTimeout(function(){
+window.location.href = "index.html";
+}, 1200);
+
+}catch(error){
+showMessage(getErrorMessage(error), "error");
+console.error(error);
+}finally{
+googleBtn.disabled = false;
+googleBtn.innerHTML = `
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google">
+Continue with Google
+`;
+}
+});
+
+forgotPassword.addEventListener("click", async function(){
+clearMessage();
+
+const email = emailInput.value.trim();
+
+if(email === ""){
+showMessage("Enter your email first, then click Forgot password.", "error");
+return;
+}
+
+try{
+await sendPasswordResetEmail(auth, email);
+showMessage("Password reset link sent to your email.", "success");
+}catch(error){
+showMessage(getErrorMessage(error), "error");
+console.error(error);
+}
+});
+</script>
+
+</body>
+</html>

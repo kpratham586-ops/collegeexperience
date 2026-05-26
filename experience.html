@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Share Experience | CollegeExperience</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+.bg{
+position:fixed;
+inset:0;
+background:
+linear-gradient(to bottom,rgba(5,8,22,0.78),rgba(5,8,22,0.98)),
+radial-gradient(circle at top left,rgba(56,189,248,0.30),transparent 32%),
+radial-gradient(circle at bottom right,rgba(168,85,247,0.30),transparent 32%),
+url("college-form.jpg");
+background-size:cover;
+background-position:center;
+z-index:-2;
+}
+
+.glow{
+position:fixed;
+width:520px;
+height:520px;
+border-radius:50%;
+background:rgba(99,102,241,0.22);
+filter:blur(100px);
+top:-170px;
+right:-160px;
+z-index:-1;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+width:92%;
+max-width:1200px;
+padding:16px 28px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.16);
+backdrop-filter:blur(18px);
+border-radius:24px;
+z-index:100;
+box-shadow:0 20px 60px rgba(0,0,0,0.35);
+}
+
+.logo{
+font-size:25px;
+font-weight:900;
+letter-spacing:-1px;
+background:linear-gradient(135deg,#ffffff,#7dd3fc,#a78bfa);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+display:flex;
+gap:18px;
+align-items:center;
+}
+
+.nav-links a{
+text-decoration:none;
+color:rgba(255,255,255,0.78);
+font-size:14px;
+font-weight:700;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+color:white;
+}
+
+.nav-btn{
+padding:11px 20px;
+border-radius:50px;
+background:linear-gradient(135deg,#38bdf8,#6366f1,#a855f7);
+color:white !important;
+box-shadow:0 12px 35px rgba(99,102,241,0.4);
+}
+
+/* PAGE */
+
+.page{
+min-height:100vh;
+padding:155px 20px 80px;
+}
+
+.wrapper{
+max-width:1180px;
+margin:auto;
+display:grid;
+grid-template-columns:1fr 520px;
+gap:36px;
+align-items:start;
+}
+
+/* LEFT CONTENT */
+
+.info-panel{
+padding:20px 0;
+animation:fadeUp 1s ease;
+}
+
+.badge{
+display:inline-block;
+padding:10px 18px;
+border-radius:50px;
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.16);
+backdrop-filter:blur(12px);
+font-size:14px;
+font-weight:700;
+color:#bae6fd;
+margin-bottom:24px;
+}
+
+.info-panel h1{
+font-size:62px;
+line-height:1.05;
+font-weight:900;
+letter-spacing:-3px;
+margin-bottom:22px;
+}
+
+.info-panel h1 span{
+background:linear-gradient(135deg,#38bdf8,#a78bfa,#f0abfc);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.info-panel p{
+font-size:18px;
+line-height:1.8;
+color:rgba(255,255,255,0.72);
+max-width:580px;
+}
+
+.tips{
+margin-top:34px;
+display:grid;
+gap:16px;
+max-width:570px;
+}
+
+.tip{
+padding:18px 20px;
+border-radius:20px;
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.14);
+backdrop-filter:blur(16px);
+font-size:15px;
+font-weight:700;
+color:rgba(255,255,255,0.82);
+}
+
+/* FORM BOX */
+
+.form-container{
+width:100%;
+padding:38px;
+border-radius:34px;
+background:rgba(255,255,255,0.09);
+border:1px solid rgba(255,255,255,0.16);
+backdrop-filter:blur(24px);
+box-shadow:0 30px 100px rgba(0,0,0,0.45);
+animation:slideUp 1s ease;
+}
+
+.form-container h2{
+font-size:34px;
+font-weight:900;
+letter-spacing:-1px;
+margin-bottom:10px;
+}
+
+.form-subtitle{
+font-size:15px;
+line-height:1.6;
+color:rgba(255,255,255,0.62);
+margin-bottom:28px;
+}
+
+/* INPUTS */
+
+.input-group{
+margin-bottom:16px;
+}
+
+.input-group label{
+display:block;
+font-size:14px;
+font-weight:800;
+margin-bottom:8px;
+color:rgba(255,255,255,0.78);
+}
+
+.input-group input,
+.input-group textarea,
+.input-group select{
+width:100%;
+padding:15px 16px;
+border:none;
+outline:none;
+border-radius:16px;
+font-size:15px;
+color:white;
+background:rgba(255,255,255,0.1);
+border:1px solid rgba(255,255,255,0.14);
+transition:0.3s;
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder{
+color:rgba(255,255,255,0.38);
+}
+
+.input-group input:focus,
+.input-group textarea:focus,
+.input-group select:focus{
+border-color:#38bdf8;
+box-shadow:0 0 0 4px rgba(56,189,248,0.14);
+}
+
+.input-group select option{
+background:#111827;
+color:white;
+}
+
+textarea{
+resize:none;
+height:135px;
+line-height:1.6;
+}
+
+/* TWO COLUMNS */
+
+.form-row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
+}
+
+/* BUTTON */
+
+.submit-btn{
+width:100%;
+margin-top:8px;
+padding:16px;
+border:none;
+border-radius:18px;
+background:linear-gradient(135deg,#38bdf8,#6366f1,#a855f7);
+color:white;
+font-size:16px;
+font-weight:900;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 18px 45px rgba(99,102,241,0.42);
+}
+
+.submit-btn:hover{
+transform:translateY(-3px);
+box-shadow:0 22px 60px rgba(99,102,241,0.6);
+}
+
+/* NOTE */
+
+.note{
+margin-top:18px;
+font-size:13px;
+line-height:1.6;
+color:rgba(255,255,255,0.48);
+text-align:center;
+}
+
+/* FOOTER */
+
+.footer{
+background:#020617;
+border-top:1px solid rgba(255,255,255,0.08);
+padding:34px 20px;
+text-align:center;
+color:rgba(255,255,255,0.65);
+}
+
+.footer strong{
+color:white;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(35px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes slideUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* RESPONSIVE */
+
+@media(max-width:980px){
+
+.navbar{
+top:12px;
+padding:16px;
+flex-direction:column;
+gap:14px;
+border-radius:20px;
+}
+
+.nav-links{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.page{
+padding-top:175px;
+}
+
+.wrapper{
+grid-template-columns:1fr;
+max-width:600px;
+}
+
+.info-panel{
+text-align:center;
+}
+
+.info-panel h1{
+font-size:42px;
+letter-spacing:-1px;
+}
+
+.info-panel p{
+margin:auto;
+}
+
+.tips{
+margin-left:auto;
+margin-right:auto;
+}
+
+.form-container{
+padding:30px 24px;
+border-radius:28px;
+}
+
+.form-row{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="glow"></div>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<div class="logo">CollegeExperience</div>
+
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="start.html">Get Started</a>
+<a href="colleges.html">Colleges</a>
+<a href="login.html">Login</a>
+<a href="signup.html" class="nav-btn">Signup</a>
+</div>
+
+</div>
+
+<!-- PAGE -->
+
+<section class="page">
+
+<div class="wrapper">
+
+<!-- LEFT INFO -->
+
+<div class="info-panel">
+
+<div class="badge">Your story can guide thousands</div>
+
+<h1>
+Share the <span>Real Experience</span> of Your College
+</h1>
+
+<p>
+Tell future students what brochures never show — hostel life, faculty,
+attendance pressure, placements, campus culture, restrictions, opportunities,
+and the actual reality of your college.
+</p>
+
+<div class="tips">
+<div class="tip">✓ Be honest about both positives and negatives</div>
+<div class="tip">✓ Mention hostel, placements, academics, and campus life</div>
+<div class="tip">✓ Your review can help someone avoid a wrong decision</div>
+</div>
+
+</div>
+
+<!-- FORM -->
+
+<div class="form-container">
+
+<h2>Share Experience</h2>
+
+<p class="form-subtitle">
+Write your honest review. Keep it real, useful, and helpful for future students.
+</p>
+
+<form id="reviewForm">
+
+<div class="input-group">
+<label>Your Name</label>
+<input type="text" id="name" placeholder="Enter your name" required>
+</div>
+
+<div class="input-group">
+<label>College Name</label>
+<input type="text" id="college" list="colleges" placeholder="Start typing your college name..." required>
+
+<datalist id="colleges">
+<option value="IIT Delhi">
+<option value="IIT Bombay">
+<option value="IIT Kanpur">
+<option value="IIT Madras">
+<option value="IIT Kharagpur">
+<option value="Delhi University">
+<option value="Jawaharlal Nehru University">
+<option value="VIT Vellore">
+<option value="SRM University">
+<option value="Amity University">
+<option value="Manipal University">
+<option value="BITS Pilani">
+<option value="Anna University">
+<option value="Osmania University">
+<option value="University of Hyderabad">
+</datalist>
+
+</div>
+
+<div class="form-row">
+
+<div class="input-group">
+<label>Branch</label>
+<input type="text" id="branch" placeholder="Example: Computer Science">
+</div>
+
+<div class="input-group">
+<label>Year</label>
+<select id="year">
+<option>1st Year</option>
+<option>2nd Year</option>
+<option>3rd Year</option>
+<option>4th Year</option>
+<option>Passed Out</option>
+</select>
+</div>
+
+</div>
+
+<div class="input-group">
+<label>Rating</label>
+<select id="rating">
+<option>⭐ 1 - Poor</option>
+<option>⭐⭐ 2 - Average</option>
+<option>⭐⭐⭐ 3 - Good</option>
+<option>⭐⭐⭐⭐ 4 - Very Good</option>
+<option>⭐⭐⭐⭐⭐ 5 - Excellent</option>
+</select>
+</div>
+
+<div class="input-group">
+<label>Your Experience</label>
+<textarea id="experience" placeholder="Write your honest experience about your college..." required></textarea>
+</div>
+
+<button type="submit" class="submit-btn">Submit Experience</button>
+
+<p class="note">
+Your review will help future students understand the real picture before choosing a college.
+</p>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<p>© 2026 <strong>CollegeExperience.com</strong></p>
+<p>Helping students discover the real college experience.</p>
+
+</footer>
+
+<script>
+
+const form = document.getElementById("reviewForm");
+
+form.addEventListener("submit", async function(e){
+
+e.preventDefault();
+
+const data = {
+name: document.getElementById("name").value,
+college: document.getElementById("college").value,
+branch: document.getElementById("branch").value,
+year: document.getElementById("year").value,
+rating: document.getElementById("rating").value,
+experience: document.getElementById("experience").value
+};
+
+try{
+
+const response = await fetch("http://localhost:5000/add-review",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify(data)
+});
+
+const result = await response.json();
+
+alert(result.message);
+
+form.reset();
+
+}catch(error){
+
+alert("Server error. Make sure backend is running.");
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

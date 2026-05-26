@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>IIT Delhi | CollegeExperience</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#f4f7fb;
+color:#111827;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:18px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(10,15,30,0.75);
+backdrop-filter:blur(14px);
+z-index:1000;
+border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.logo{
+font-size:24px;
+font-weight:700;
+color:white;
+}
+
+.logo span{
+color:#4da3ff;
+}
+
+.nav-links a{
+margin-left:28px;
+text-decoration:none;
+color:white;
+font-weight:500;
+font-size:15px;
+position:relative;
+}
+
+.nav-links a::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-6px;
+width:0;
+height:2px;
+background:#4da3ff;
+transition:0.3s;
+}
+
+.nav-links a:hover::after{
+width:100%;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.7)),
+url("iit-delhi.jpg");
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:0 20px;
+color:white;
+position:relative;
+}
+
+.hero-content{
+max-width:900px;
+animation:fadeUp 1.2s ease;
+}
+
+.hero h1{
+font-size:68px;
+margin-bottom:18px;
+}
+
+.hero p{
+font-size:20px;
+line-height:1.8;
+color:#e5e7eb;
+margin-bottom:35px;
+}
+
+.hero-btns{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.hero-btns a{
+text-decoration:none;
+padding:15px 32px;
+border-radius:35px;
+font-weight:600;
+transition:0.35s;
+}
+
+.primary-btn{
+background:#4da3ff;
+color:white;
+}
+
+.primary-btn:hover{
+background:#2d8fff;
+transform:translateY(-5px);
+}
+
+.secondary-btn{
+border:2px solid white;
+color:white;
+}
+
+.secondary-btn:hover{
+background:white;
+color:black;
+transform:translateY(-5px);
+}
+
+/* ABOUT */
+
+.about{
+padding:100px 7%;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+}
+
+.about img{
+width:100%;
+border-radius:24px;
+box-shadow:0 20px 50px rgba(0,0,0,0.2);
+}
+
+.about-text h2{
+font-size:42px;
+margin-bottom:20px;
+color:#111827;
+}
+
+.about-text p{
+font-size:17px;
+line-height:1.9;
+color:#4b5563;
+margin-bottom:18px;
+}
+
+/* STATS */
+
+.stats{
+padding:50px 7%;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+}
+
+.stat-card{
+background:white;
+padding:35px;
+border-radius:24px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,0.08);
+transition:0.35s;
+}
+
+.stat-card:hover{
+transform:translateY(-10px);
+}
+
+.stat-card h3{
+font-size:40px;
+color:#2563eb;
+margin-bottom:10px;
+}
+
+.stat-card p{
+color:#6b7280;
+font-size:15px;
+}
+
+/* RATINGS */
+
+.ratings{
+padding:90px 7%;
+background:white;
+}
+
+.section-title{
+text-align:center;
+font-size:42px;
+margin-bottom:55px;
+color:#111827;
+}
+
+.rating-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:28px;
+}
+
+.rating-card{
+padding:30px;
+border-radius:24px;
+background:linear-gradient(135deg,#f8fbff,#edf4ff);
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+text-align:center;
+transition:0.35s;
+}
+
+.rating-card:hover{
+transform:translateY(-10px);
+}
+
+.rating-card h3{
+margin-bottom:15px;
+font-size:22px;
+color:#1e3a8a;
+}
+
+.stars{
+font-size:26px;
+margin-bottom:10px;
+}
+
+.rating-card p{
+color:#6b7280;
+font-size:14px;
+line-height:1.6;
+}
+
+/* REVIEWS */
+
+.reviews{
+padding:100px 7%;
+}
+
+.review-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:30px;
+}
+
+.review-card{
+background:white;
+padding:30px;
+border-radius:24px;
+box-shadow:0 15px 40px rgba(0,0,0,0.08);
+transition:0.35s;
+position:relative;
+overflow:hidden;
+}
+
+.review-card::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:5px;
+background:linear-gradient(90deg,#2563eb,#60a5fa);
+}
+
+.review-card:hover{
+transform:translateY(-10px);
+box-shadow:0 25px 55px rgba(0,0,0,0.15);
+}
+
+.review-card h4{
+font-size:20px;
+margin-bottom:10px;
+color:#111827;
+}
+
+.review-role{
+font-size:14px;
+color:#2563eb;
+margin-bottom:15px;
+font-weight:600;
+}
+
+.review-card p{
+line-height:1.8;
+color:#4b5563;
+font-size:15px;
+}
+
+/* CTA */
+
+.cta{
+margin:80px 7%;
+padding:70px 30px;
+background:linear-gradient(135deg,#2563eb,#1e40af);
+border-radius:30px;
+text-align:center;
+color:white;
+}
+
+.cta h2{
+font-size:42px;
+margin-bottom:18px;
+}
+
+.cta p{
+max-width:700px;
+margin:auto;
+line-height:1.8;
+margin-bottom:35px;
+color:#dbeafe;
+}
+
+.cta a{
+display:inline-block;
+padding:16px 36px;
+background:white;
+color:#2563eb;
+text-decoration:none;
+border-radius:35px;
+font-weight:600;
+transition:0.35s;
+}
+
+.cta a:hover{
+transform:translateY(-5px);
+}
+
+/* FOOTER */
+
+.footer{
+background:#0f172a;
+color:#cbd5e1;
+padding:40px 7%;
+text-align:center;
+margin-top:80px;
+}
+
+.footer p{
+margin:8px;
+font-size:14px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.about{
+grid-template-columns:1fr;
+}
+
+.hero h1{
+font-size:46px;
+}
+
+.hero p{
+font-size:17px;
+}
+
+.section-title{
+font-size:34px;
+}
+
+.cta h2{
+font-size:32px;
+}
+
+}
+
+@media(max-width:768px){
+
+.navbar{
+padding:16px 5%;
+}
+
+.logo{
+font-size:20px;
+}
+
+.nav-links a{
+margin-left:14px;
+font-size:13px;
+}
+
+.hero h1{
+font-size:38px;
+}
+
+.hero-btns{
+flex-direction:column;
+align-items:center;
+}
+
+.hero-btns a{
+width:230px;
+}
+
+.about,
+.ratings,
+.reviews{
+padding:80px 5%;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<div class="logo">
+College<span>Experience</span>
+</div>
+
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="reviews.html?college=IIT Delhi">Reviews</a>
+<a href="login.html">Login</a>
+<a href="signup.html">Signup</a>
+</div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>IIT Delhi</h1>
+
+<p>
+One of India's most prestigious engineering institutes known for
+top placements, startup culture, innovation, academics and campus life.
+Discover real student experiences before making your dream decision.
+</p>
+
+<div class="hero-btns">
+
+<a href="reviews.html?college=IIT Delhi" class="primary-btn">
+Read Reviews
+</a>
+
+<a href="experience.html" class="secondary-btn">
+Write Experience
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about">
+
+<img src="iit-delhi.jpg">
+
+<div class="about-text">
+
+<h2>About IIT Delhi</h2>
+
+<p>
+Indian Institute of Technology Delhi is among the best engineering
+institutes in India. The institute offers world-class education,
+research opportunities, startup exposure and highly competitive placements.
+</p>
+
+<p>
+Students at IIT Delhi experience a strong academic environment,
+technical festivals, hackathons, research culture and an exciting campus life.
+</p>
+
+<p>
+From coding competitions to entrepreneurship and innovation,
+IIT Delhi creates an environment where students continuously grow.
+</p>
+
+</div>
+
+</section>
+
+<!-- STATS -->
+
+<section class="stats">
+
+<div class="stat-card">
+<h3>₹2 CPA</h3>
+<p>Highest International Package</p>
+</div>
+
+<div class="stat-card">
+<h3>500+</h3>
+<p>Top Recruiters Visit Every Year</p>
+</div>
+
+<div class="stat-card">
+<h3>50+</h3>
+<p>Student Clubs & Societies</p>
+</div>
+
+<div class="stat-card">
+<h3>8.9/10</h3>
+<p>Average Student Satisfaction</p>
+</div>
+
+</section>
+
+<!-- RATINGS -->
+
+<section class="ratings">
+
+<h2 class="section-title">Student Ratings</h2>
+
+<div class="rating-grid">
+
+<div class="rating-card">
+<h3>Academics</h3>
+<div class="stars">⭐⭐⭐⭐⭐</div>
+<p>Top-level professors and challenging curriculum.</p>
+</div>
+
+<div class="rating-card">
+<h3>Placements</h3>
+<div class="stars">⭐⭐⭐⭐⭐</div>
+<p>Excellent placement opportunities with global companies.</p>
+</div>
+
+<div class="rating-card">
+<h3>Campus Life</h3>
+<div class="stars">⭐⭐⭐⭐⭐</div>
+<p>Festivals, clubs, sports and startup culture are amazing.</p>
+</div>
+
+<div class="rating-card">
+<h3>Hostel & Food</h3>
+<div class="stars">⭐⭐⭐⭐</div>
+<p>Comfortable hostels with active student communities.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- REVIEWS -->
+
+<section class="reviews">
+
+<h2 class="section-title">Student Experiences</h2>
+
+<div class="review-grid">
+
+<div class="review-card">
+
+<h4>Rahul Sharma</h4>
+<div class="review-role">3rd Year • Computer Science</div>
+
+<p>
+Academics are intense but extremely rewarding. The coding culture
+here pushes everyone to improve continuously. Campus life is exciting,
+especially during Rendezvous and Tryst festivals.
+</p>
+
+</div>
+
+<div class="review-card">
+
+<h4>Ananya Gupta</h4>
+<div class="review-role">2nd Year • Mechanical Engineering</div>
+
+<p>
+The opportunities here are endless. From startups to research,
+you can explore almost anything. Seniors are supportive and
+there are many technical clubs to join.
+</p>
+
+</div>
+
+<div class="review-card">
+
+<h4>Anonymous Student</h4>
+<div class="review-role">4th Year • Electrical Engineering</div>
+
+<p>
+Placements are excellent but competition is high. Time management
+becomes very important. Hostel life and friendships make the journey memorable.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+
+<h2>Share Your IIT Delhi Experience</h2>
+
+<p>
+Help future students understand the real reality of IIT Delhi by
+sharing your honest experience about academics, placements,
+hostel life and campus culture.
+</p>
+
+<a href="experience.html">
+Write Your Review
+</a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<p>© 2026 CollegeExperience.com</p>
+<p>Helping students discover the real college experience.</p>
+
+</footer>
+
+</body>
+</html>
